@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Unit and integration tests for jarvis_hud.py and engine_adapter.py.
+Tests 3-state morphing bottom notch (SLEEPING_NOTCH, AWAKE_PROMPT, EXPANDED_CARD).
 """
 
 import os
@@ -120,7 +121,7 @@ class TestHistoryPersistence(unittest.TestCase):
 
 
 class TestHUDWindowLayerShell(unittest.TestCase):
-    """Test GTK4 and Gtk4LayerShell window initialization and signals."""
+    """Test GTK4 and Gtk4LayerShell 3-state morphing bottom notch."""
 
     def test_window_and_layer_shell_setup(self):
         import gi
@@ -142,34 +143,77 @@ class TestHUDWindowLayerShell(unittest.TestCase):
             self.assertFalse(Gtk4LayerShell.get_anchor(win, Gtk4LayerShell.Edge.TOP))
             self.assertFalse(Gtk4LayerShell.get_anchor(win, Gtk4LayerShell.Edge.LEFT))
             self.assertFalse(Gtk4LayerShell.get_anchor(win, Gtk4LayerShell.Edge.RIGHT))
-            self.assertEqual(Gtk4LayerShell.get_margin(win, Gtk4LayerShell.Edge.BOTTOM), 14)
+            self.assertEqual(Gtk4LayerShell.get_margin(win, Gtk4LayerShell.Edge.BOTTOM), 0)
 
-            # Check UI components
-            self.assertEqual(win.stack.get_visible_child_name(), "chat_view")
-            self.assertEqual(win.input_entry.get_placeholder_text(), "What would you like to do?")
-
-            # Test collapse and expand
-            win.collapse()
-            self.assertFalse(win.is_expanded)
-            self.assertFalse(win.get_visible())
+            # Check State 0: SLEEPING_NOTCH (210x32, KeyboardMode.NONE, visible)
+            self.assertEqual(win.current_state, jarvis_hud.STATE_SLEEPING)
+            self.assertTrue(win.get_visible())
             self.assertEqual(Gtk4LayerShell.get_keyboard_mode(win), Gtk4LayerShell.KeyboardMode.NONE)
+            req_w, req_h = win.root_box.get_size_request()
+            self.assertEqual((req_w, req_h), (210, 32))
+            self.assertEqual(win.main_stack.get_visible_child_name(), "sleeping")
 
-            win.expand()
-            self.assertTrue(win.is_expanded)
+            # 1. State transition to AWAKE_PROMPT via SIGUSR1 (Super+J)
+            win._on_sigusr1()
+            self.assertEqual(win.current_state, jarvis_hud.STATE_AWAKE)
             self.assertTrue(win.get_visible())
             self.assertEqual(Gtk4LayerShell.get_keyboard_mode(win), Gtk4LayerShell.KeyboardMode.EXCLUSIVE)
+            req_w, req_h = win.root_box.get_size_request()
+            self.assertEqual((req_w, req_h), (440, 86))
+            self.assertEqual(win.main_stack.get_visible_child_name(), "awake")
 
-            # Test SIGUSR1 toggle
+            # 2. State transition back to SLEEPING_NOTCH via SIGUSR1 toggle
             win._on_sigusr1()
-            self.assertFalse(win.is_expanded)
-            win._on_sigusr1()
-            self.assertTrue(win.is_expanded)
+            self.assertEqual(win.current_state, jarvis_hud.STATE_SLEEPING)
+            self.assertTrue(win.get_visible())
+            self.assertEqual(Gtk4LayerShell.get_keyboard_mode(win), Gtk4LayerShell.KeyboardMode.NONE)
+            req_w, req_h = win.root_box.get_size_request()
+            self.assertEqual((req_w, req_h), (210, 32))
 
-            # Test SIGUSR2 expand + voice
+            # 3. State transition to AWAKE_PROMPT via mouse hover (enter)
+            win._on_mouse_enter(None, 0, 0)
+            self.assertEqual(win.current_state, jarvis_hud.STATE_AWAKE)
+            self.assertEqual(Gtk4LayerShell.get_keyboard_mode(win), Gtk4LayerShell.KeyboardMode.ON_DEMAND)
+            req_w, req_h = win.root_box.get_size_request()
+            self.assertEqual((req_w, req_h), (440, 86))
+
+            # 4. Auto-sleep on mouse leave (empty entry)
+            win._on_mouse_leave(None)
+            win._check_and_sleep()
+            self.assertEqual(win.current_state, jarvis_hud.STATE_SLEEPING)
+            self.assertEqual(Gtk4LayerShell.get_keyboard_mode(win), Gtk4LayerShell.KeyboardMode.NONE)
+            req_w, req_h = win.root_box.get_size_request()
+            self.assertEqual((req_w, req_h), (210, 32))
+
+            # 5. State transition to EXPANDED_CARD via prompt submission / history
+            win.transition_to_state(jarvis_hud.STATE_EXPANDED)
+            self.assertEqual(win.current_state, jarvis_hud.STATE_EXPANDED)
+            self.assertEqual(Gtk4LayerShell.get_keyboard_mode(win), Gtk4LayerShell.KeyboardMode.EXCLUSIVE)
+            req_w, req_h = win.root_box.get_size_request()
+            self.assertEqual((req_w, req_h), (460, 340))
+            self.assertEqual(win.main_stack.get_visible_child_name(), "expanded")
+            self.assertEqual(win.stack.get_visible_child_name(), "chat_view")
+
+            # 6. History toggle inside expanded card
+            win._on_history_clicked(None)
+            self.assertEqual(win.stack.get_visible_child_name(), "history_view")
+            win._on_history_clicked(None)
+            self.assertEqual(win.stack.get_visible_child_name(), "chat_view")
+
+            # 7. Collapse back to SLEEPING_NOTCH via collapse()
             win.collapse()
+            self.assertEqual(win.current_state, jarvis_hud.STATE_SLEEPING)
+            self.assertTrue(win.get_visible())
+            self.assertEqual(Gtk4LayerShell.get_keyboard_mode(win), Gtk4LayerShell.KeyboardMode.NONE)
+            req_w, req_h = win.root_box.get_size_request()
+            self.assertEqual((req_w, req_h), (210, 32))
+
+            # 8. SIGUSR2: Wake and trigger voice recording
             win._on_sigusr2()
-            self.assertTrue(win.is_expanded)
+            self.assertEqual(win.current_state, jarvis_hud.STATE_AWAKE)
             self.assertTrue(win.is_recording)
+            win.stop_voice_recording()
+            self.assertFalse(win.is_recording)
 
             application.quit()
 
