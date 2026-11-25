@@ -1,6 +1,7 @@
 node_modules
 dist
 .gstack/
+graphify-out/
 server/graphify-out/
 .env.local
 server/data/credentials.env
