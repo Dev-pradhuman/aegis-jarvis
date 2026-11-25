@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { diagnostics, searchMemory } from '../server/systemModules.js';
+import { diagnostics } from '../server/systemModules.js';
+import { searchMemory } from '../server/memory/memorySearch.js';
 
 test('memory search ranks matching durable records', () => {
   const result = searchMemory([{ id: 'a', text: 'Aegis architecture decision' }, { id: 'b', text: 'Meeting notes' }], 'architecture aegis');

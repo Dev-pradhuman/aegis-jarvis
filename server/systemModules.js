@@ -24,11 +24,6 @@ export function integrationStatus(state) {
   ];
 }
 
-export function searchMemory(memories, query) {
-  const terms = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
-  return memories.map((item) => ({ item, score: terms.reduce((score, term) => score + (JSON.stringify(item).toLowerCase().includes(term) ? 1 : 0), 0) })).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score).map((entry) => entry.item);
-}
-
 export async function ingestDocument(documents, input) {
   const candidate = path.resolve(root, String(input.path || ''));
   if (input.content === undefined && candidate !== root && !candidate.startsWith(`${root}${path.sep}`)) throw new Error('Document path is outside the JARVIS workspace');

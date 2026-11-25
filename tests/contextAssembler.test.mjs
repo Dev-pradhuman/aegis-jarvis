@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assembleModelContext } from '../server/contextAssembler.js';
-import { embed } from '../server/integrations/extendedAdapters.js';
+import { embed } from '../server/memory/vectorSearch.js';
 
 function withContextEnv(values, fn) {
   const previous = Object.fromEntries(Object.keys(values).map((key) => [key, process.env[key]]));

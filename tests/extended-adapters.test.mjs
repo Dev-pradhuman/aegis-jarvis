@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { adapterStatus, embed, extractDocument, mcpResponse, vectorSearch } from '../server/integrations/extendedAdapters.js';
+import { adapterStatus, extractDocument, mcpResponse } from '../server/integrations/extendedAdapters.js';
+import { embed, vectorSearch } from '../server/memory/vectorSearch.js';
 
 test('local vector indexing returns deterministic ranked results', () => {
   const records = [{ id: 'a', embedding: embed('Aegis project architecture') }, { id: 'b', embedding: embed('calendar meeting') }];
