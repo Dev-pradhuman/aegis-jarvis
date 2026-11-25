@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { embed } from './extendedAdapters.js';
+import { embed } from './integrations/extendedAdapters.js';
 
 const DEFAULT_TOP_K = 12;
 const CORE_TOOLS = new Set([

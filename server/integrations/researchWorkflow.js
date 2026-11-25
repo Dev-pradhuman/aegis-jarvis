@@ -1,4 +1,4 @@
-import { researchSearch } from './systemModules.js';
+import { researchSearch } from '../systemModules.js';
 
 export async function planGroundedResearch(input, search = researchSearch) {
   const topic = String(input.topic || '').trim();

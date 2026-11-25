@@ -1,7 +1,7 @@
 import { execFile, execSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import fs from 'node:fs';
-import { ensureLinuxDesktopEnv } from './platform/linux/env.js';
+import { ensureLinuxDesktopEnv } from '../platform/linux/env.js';
 
 const runExec = promisify(execFile);
 

@@ -6,7 +6,7 @@ import { unattendedTools } from '../server/safety/toolPolicy.js';
 import { toolFilterSettings } from '../server/toolFilter.js';
 import { routeRequest } from '../server/router.js';
 import { executeTool, implementedToolIds } from '../server/toolExecutor.js';
-import { isSpotifyInstalled, resolveSpotifyTrack, playSpotifyTrack, fetchOEmbedTitle } from '../server/spotify.js';
+import { isSpotifyInstalled, resolveSpotifyTrack, playSpotifyTrack, fetchOEmbedTitle } from '../server/integrations/spotify.js';
 
 test('AC1 & AC4: spotify.play tool registration, schema, policy, and filter', () => {
   const tool = getTool('spotify.play');

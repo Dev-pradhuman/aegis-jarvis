@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pluginManager, PluginManager } from '../server/pluginManager.js';
+import { pluginManager, PluginManager } from '../server/integrations/pluginManager.js';
 import { executeTool } from '../server/toolExecutor.js';
 import { getTool } from '../server/registry.js';
 import { clearTelemetry, getTelemetryEvents, getMetrics } from '../server/plugins/jarvis-telemetry/index.js';

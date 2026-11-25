@@ -21,22 +21,22 @@ import { diagnostics, ingestDocument, integrationStatus, researchSearch, searchM
 import { tick } from '../scheduler.js';
 import { claimDueReminders, deliverDesktopReminder, reminderAction, getRingingReminders } from '../reminders.js';
 import crypto from 'node:crypto';
-import { adapterStatus, embed, extractDocument, mcpError, mcpResponse, vectorSearch } from '../extendedAdapters.js';
-import { calendarRequest, createSession, validSession } from '../liveAdapters.js';
+import { adapterStatus, embed, extractDocument, mcpError, mcpResponse, vectorSearch } from '../integrations/extendedAdapters.js';
+import { calendarRequest, createSession, validSession } from '../integrations/liveAdapters.js';
 import { beginRun, errorRun, finishRun } from '../orchestrator.js';
 import { transitionRun } from '../runEngine.js';
 import { routeRequest } from '../router.js';
 import { publicConfig, saveConfig } from '../config.js';
 import { synthesizeSpeech, transcribeAudio, ttsStatus } from '../voice/tts.js';
-import { downloadVideoJob, generateMedia, readGeneratedMedia, refreshVideoJob } from '../mediaGeneration.js';
-import { composioStatus, composioToolRisk, createComposioConnectLink, listComposioAccounts, listComposioTools, validateComposioProjectKey, executeComposioTool } from '../composioAdapter.js';
+import { downloadVideoJob, generateMedia, readGeneratedMedia, refreshVideoJob } from '../integrations/mediaGeneration.js';
+import { composioStatus, composioToolRisk, createComposioConnectLink, listComposioAccounts, listComposioTools, validateComposioProjectKey, executeComposioTool } from '../integrations/composioAdapter.js';
 import { complete as completeConfiguredProvider, providerForLogicalModel } from '../providerClient.js';
 import { systemMetrics } from '../systemMetrics.js';
 import { browserManager } from '../browser/index.js';
-import { listProjectStatus } from '../projectIntelligence.js';
-import { discoverMcpServers } from '../mcpDiscovery.js';
+import { listProjectStatus } from '../integrations/projectIntelligence.js';
+import { discoverMcpServers } from '../integrations/mcpDiscovery.js';
 import { deviceStatus, ingestDeviceEvent, pairDevice, revokeDevice } from '../deviceBridge.js';
-import { planGroundedResearch } from '../researchWorkflow.js';
+import { planGroundedResearch } from '../integrations/researchWorkflow.js';
 import { requestOriginAllowed } from '../safety/requestSecurity.js';
 import { executeModelToolLoop } from '../modelToolLoop.js';
 import { executeModelPool } from '../modelPool.js';
@@ -47,7 +47,7 @@ import { detectedCliSources, discoverBrainModels, ollamaRuntimeStatus, testBrain
 import { publicProviderPresets, presetFor } from '../providerPresets.js';
 import { getCaelestiaTheme } from '../themeBridge.js';
 
-import { pluginManager } from '../pluginManager.js';
+import { pluginManager } from '../integrations/pluginManager.js';
 import { discoverSkillsSync } from '../skillsEngine.js';
 
 let calendarCache = { events: [], fetchedAt: 0 };

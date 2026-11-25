@@ -1,6 +1,6 @@
 import { calendarRequest } from './liveAdapters.js';
 import { listProjectStatus } from './projectIntelligence.js';
-import { executeModelPool } from './modelPool.js';
+import { executeModelPool } from '../modelPool.js';
 
 export async function generateMorningBriefing(state, { fetchImpl = fetch } = {}) {
   const tasks = state.tasks || [];

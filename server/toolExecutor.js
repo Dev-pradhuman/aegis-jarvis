@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { composioActionHash, composioToolRisk, executeComposioTool } from './composioAdapter.js';
+import { composioActionHash, composioToolRisk, executeComposioTool } from './integrations/composioAdapter.js';
 import { osPlatform } from './platform/index.js';
 import { computerCapabilities } from './platform/capabilities.js';
 import { openDesktopUrl, resolveApp } from './platform/linux/apps.js';
@@ -12,26 +12,26 @@ import { ensureLinuxDesktopEnv } from './platform/linux/env.js';
 import { browserManager } from './browser/index.js';
 import { playYouTubeVideo } from './browser/youtube.js';
 import { sendWhatsAppWebMessage } from './browser/whatsapp.js';
-import { playSpotifyTrack } from './spotify.js';
-import { listProjectStatus } from './projectIntelligence.js';
-import { callMcpTool, discoverMcpServers, mcpActionHash } from './mcpDiscovery.js';
+import { playSpotifyTrack } from './integrations/spotify.js';
+import { listProjectStatus } from './integrations/projectIntelligence.js';
+import { callMcpTool, discoverMcpServers, mcpActionHash } from './integrations/mcpDiscovery.js';
 import { modelRegistry } from './modelRouting.js';
 import { publicPools } from './modelPool.js';
-import { calendarRequest, messageActionHash, sendMessage } from './liveAdapters.js';
-import { planGroundedResearch } from './researchWorkflow.js';
+import { calendarRequest, messageActionHash, sendMessage } from './integrations/liveAdapters.js';
+import { planGroundedResearch } from './integrations/researchWorkflow.js';
 import { getTool } from './registry.js';
-import { pluginManager } from './pluginManager.js';
+import { pluginManager } from './integrations/pluginManager.js';
 import { validateToolInput, validateToolOutput } from './toolSchema.js';
 import { actionFingerprint } from './safety/idempotency.js';
 import { diagnostics, researchSearch, searchMemory } from './systemModules.js';
-import { generateMedia } from './mediaGeneration.js';
+import { generateMedia } from './integrations/mediaGeneration.js';
 import { reminderAction } from './reminders.js';
 import { resolveKnownSiteOrDomain } from './router.js';
 
 import { describeScreen, locateElement, readRegion } from './perception/screenUnderstanding.js';
 
 import { describeCamera } from './perception/cameraUnderstanding.js';
-import { generateMorningBriefing } from './morningBriefing.js';
+import { generateMorningBriefing } from './integrations/morningBriefing.js';
 import { PROJECT_ROOT } from './paths.js';
 
 

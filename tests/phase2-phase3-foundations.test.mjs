@@ -4,13 +4,13 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { configuredProjects, inspectProject } from '../server/projectIntelligence.js';
-import { callMcpTool, discoverMcpServers, mcpActionHash } from '../server/mcpDiscovery.js';
+import { configuredProjects, inspectProject } from '../server/integrations/projectIntelligence.js';
+import { callMcpTool, discoverMcpServers, mcpActionHash } from '../server/integrations/mcpDiscovery.js';
 import { deviceStatus, ingestDeviceEvent, pairDevice, revokeDevice } from '../server/deviceBridge.js';
-import { planGroundedResearch } from '../server/researchWorkflow.js';
+import { planGroundedResearch } from '../server/integrations/researchWorkflow.js';
 import { executeTool } from '../server/toolExecutor.js';
 import { routeRequest } from '../server/router.js';
-import { messageActionHash, messageWithAttribution } from '../server/liveAdapters.js';
+import { messageActionHash, messageWithAttribution } from '../server/integrations/liveAdapters.js';
 import { decodeEnvValue } from '../server/config.js';
 
 test('project status reads real Git changes and ignores duplicate configured roots', async () => {

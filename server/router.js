@@ -1,4 +1,4 @@
-import { isSpotifyInstalled } from './spotify.js';
+import { isSpotifyInstalled } from './integrations/spotify.js';
 import { findMatchingSkillsSync } from './skillsEngine.js';
 
 export const KNOWN_SITES = {

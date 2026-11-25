@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { routeRequest } from '../server/router.js';
 import { getTool } from '../server/registry.js';
 import { unattendedTools } from '../server/safety/toolPolicy.js';
-import { getMcpToolDefinitions } from '../server/mcpBridge.js';
+import { getMcpToolDefinitions } from '../server/integrations/mcpBridge.js';
 import { resolveFirstYouTubeVideo, playYouTubeVideo } from '../server/browser/youtube.js';
 import { ensureMpvMprisScript, stopBackgroundMusic, MPV_IPC_SOCKET } from '../server/platform/linux/media.js';
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { composioActionHash, composioStatus, composioToolRisk, createComposioConnectLink, executeComposioTool, listComposioTools, validateComposioProjectKey } from '../server/composioAdapter.js';
+import { composioActionHash, composioStatus, composioToolRisk, createComposioConnectLink, executeComposioTool, listComposioTools, validateComposioProjectKey } from '../server/integrations/composioAdapter.js';
 
 const original = { key: process.env.COMPOSIO_API_KEY, user: process.env.COMPOSIO_USER_ID, configs: process.env.COMPOSIO_AUTH_CONFIGS };
 test.beforeEach(() => { process.env.COMPOSIO_API_KEY = 'ak_project_test'; process.env.COMPOSIO_USER_ID = 'local-user'; process.env.COMPOSIO_AUTH_CONFIGS = JSON.stringify({ gmail: 'ac_gmail' }); });

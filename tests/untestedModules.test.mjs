@@ -107,7 +107,7 @@ test('screenUnderstanding', async (t) => {
 
 test('morningBriefing', async (t) => {
   resetCaches();
-  const { generateMorningBriefing } = await import('../server/morningBriefing.js');
+  const { generateMorningBriefing } = await import('../server/integrations/morningBriefing.js');
 
   const mockFetch = async (url, options) => {
     if (url.endsWith('/models')) {

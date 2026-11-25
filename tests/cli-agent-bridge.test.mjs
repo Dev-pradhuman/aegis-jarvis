@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 import { stripAnsi, formatTextForSpeech, CliAgentBridge } from '../server/cliAgentBridge.js';
-import { ensureMcpConfig, ensureIsolatedAgyProfile, getMcpToolDefinitions, DEFAULT_CLI_HOME, DEFAULT_CLI_WORKSPACE } from '../server/mcpBridge.js';
+import { ensureMcpConfig, ensureIsolatedAgyProfile, getMcpToolDefinitions, DEFAULT_CLI_HOME, DEFAULT_CLI_WORKSPACE } from '../server/integrations/mcpBridge.js';
 import { routeRequest } from '../server/router.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

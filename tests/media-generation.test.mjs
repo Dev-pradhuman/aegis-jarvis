@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { unlink } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
-import { generateMedia } from '../server/mediaGeneration.js';
+import { generateMedia } from '../server/integrations/mediaGeneration.js';
 // Mocked provider responses exercise the explicit paid-policy path without spending.
 process.env.ZERO_SPEND_MODE = 'false';
 process.env.ALLOW_PAID_API_USAGE = 'true';

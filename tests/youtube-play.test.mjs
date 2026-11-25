@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { routeRequest } from '../server/router.js';
 import { getTool, listTools } from '../server/registry.js';
 import { unattendedTools } from '../server/safety/toolPolicy.js';
-import { getMcpToolDefinitions } from '../server/mcpBridge.js';
+import { getMcpToolDefinitions } from '../server/integrations/mcpBridge.js';
 import { executeTool } from '../server/toolExecutor.js';
 import { playYouTubeVideo } from '../server/browser/youtube.js';
 import { STATEFUL_WEB_DOMAINS } from '../server/browser/BrowserManager.js';

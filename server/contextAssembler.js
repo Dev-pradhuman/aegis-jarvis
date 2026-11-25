@@ -1,4 +1,4 @@
-import { embed } from './extendedAdapters.js';
+import { embed } from './integrations/extendedAdapters.js';
 import { listTools } from './registry.js';
 import { selectRelevantTools } from './toolFilter.js';
 import { findMatchingSkillsSync, formatAllMatchingSkillsPrompt } from './skillsEngine.js';
