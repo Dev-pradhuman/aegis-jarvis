@@ -52,3 +52,16 @@ scratch/
 brag-output/
 repomix-output*
 public/galaxy/*.png
+ruvector.db
+*.db
+opencode.json
+.opencode.json
+.agents/
+agent/
+.remember/
+.claude/agents/
+.claude/commands/
+.claude/skills/
+.claude/proven-config*
+.claude/settings.json.bak-*
+.claude/settings.local.json
