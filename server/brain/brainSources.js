@@ -4,7 +4,7 @@ import path from 'node:path';
 import { modelRegistry } from './modelRouting.js';
 import { presetFor, providerPresetRegistry } from './providerPresets.js';
 import { paidApiUsageEnabled } from '../safety/spendPolicy.js';
-import { DEFAULT_DATA_DIR } from '../paths.js';
+import { assertSafeDataWrite, DEFAULT_DATA_DIR } from '../paths.js';
 
 const dataDir = DEFAULT_DATA_DIR;
 const sourceFile = path.join(dataDir, 'brain-sources.json');
@@ -19,6 +19,7 @@ function readJson(file, fallback) {
 }
 
 function writePrivate(file, value) {
+  assertSafeDataWrite(file);
   fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
   const temporary = `${file}.${process.pid}.${crypto.randomUUID()}.tmp`;
   try {

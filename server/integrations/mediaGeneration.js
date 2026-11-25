@@ -3,9 +3,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fetchWithCredentialRotation } from '../brain/credentialPool.js';
 import { assertPaidApiAllowed } from '../safety/spendPolicy.js';
-import { DEFAULT_DATA_DIR } from '../paths.js';
+import { assertSafeDataWrite, DATA_DIR } from '../paths.js';
 
-const generatedRoot = path.join(DEFAULT_DATA_DIR, 'generated');
+const generatedRoot = () => path.join(process.env.JARVIS_DATA_DIR || DATA_DIR, 'generated');
 const baseUrl = 'https://generativelanguage.googleapis.com/v1beta';
 
 function imageData(payload) {
@@ -33,8 +33,10 @@ export async function generateMedia(kind, prompt, fetchImpl = fetch) {
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error?.message || `Gemini image generation returned HTTP ${response.status}`);
     const generated = imageData(payload); if (!generated) throw new Error('Gemini returned no generated image');
-    await mkdir(generatedRoot, { recursive: true });
-    const fileName = `${crypto.randomUUID()}.${imageExtension(generated.mimeType)}`; await writeFile(path.join(generatedRoot, fileName), Buffer.from(generated.data, 'base64'));
+    const targetRoot = generatedRoot();
+    assertSafeDataWrite(targetRoot);
+    await mkdir(targetRoot, { recursive: true });
+    const fileName = `${crypto.randomUUID()}.${imageExtension(generated.mimeType)}`; await writeFile(path.join(targetRoot, fileName), Buffer.from(generated.data, 'base64'));
     return { kind, status: 'completed', model, credentialSlot: credentialRef, url: `/api/generated/${fileName}` };
   }
   if (kind === 'video') {
@@ -77,5 +79,5 @@ export async function readGeneratedMedia(fileName) {
   if (!/^[a-f0-9-]+\.(png|jpg|jpeg|webp)$/i.test(fileName)) throw new Error('Invalid generated media path');
   const extension = path.extname(fileName).toLowerCase();
   const contentType = ['.jpg', '.jpeg'].includes(extension) ? 'image/jpeg' : extension === '.webp' ? 'image/webp' : 'image/png';
-  return { content: await readFile(path.join(generatedRoot, fileName)), contentType };
+  return { content: await readFile(path.join(generatedRoot(), fileName)), contentType };
 }

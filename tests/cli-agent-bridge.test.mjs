@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
+import os from 'node:os';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -37,8 +38,7 @@ All systems are operational!`;
 });
 
 test('AC1: MCP configuration file generation for OpenCode and AGY', async () => {
-  const tempDir = path.join(PROJECT_ROOT, '.test-mcp-env-' + Date.now());
-  await fs.mkdir(tempDir, { recursive: true });
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'jarvis-test-mcp-env-'));
 
   try {
     const results = await ensureMcpConfig(tempDir);
@@ -137,8 +137,22 @@ test('AC2: CliAgentBridge lifecycle, session retention, and status', () => {
   assert.ok(bridge.voicePipeline);
 });
 
-test('AC3: Execution mode toggle supports "cli" mode', async () => {
-  const { getState, updateState } = await import('../server/core/store.js');
+test('AC3: Execution mode toggle supports "cli" mode', async (t) => {
+  const prevDataDir = process.env.JARVIS_DATA_DIR;
+  let ownedTempDir = null;
+  if (!prevDataDir) {
+    ownedTempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'jarvis-cli-store-'));
+    process.env.JARVIS_DATA_DIR = ownedTempDir;
+  }
+  const { getState, updateState, resetStateCache } = await import('../server/core/store.js');
+  t.after(async () => {
+    if (ownedTempDir) {
+      resetStateCache?.();
+      if (prevDataDir === undefined) delete process.env.JARVIS_DATA_DIR;
+      else process.env.JARVIS_DATA_DIR = prevDataDir;
+      await fs.rm(ownedTempDir, { recursive: true, force: true });
+    }
+  });
 
   await updateState((draft) => {
     draft.modelRouting ??= {};
@@ -164,7 +178,7 @@ test('AC3: Execution mode toggle supports "cli" mode', async () => {
 });
 
 test('AC1: ensureIsolatedAgyProfile creates stripped HOME profile without global skills or plugins', async () => {
-  const tempDir = path.join(PROJECT_ROOT, '.test-cli-profile-' + Date.now());
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'jarvis-test-cli-profile-'));
   const tempHome = path.join(tempDir, 'home');
   const tempWorkspace = path.join(tempDir, 'workspace');
 

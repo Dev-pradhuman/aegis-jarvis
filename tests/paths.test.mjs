@@ -3,7 +3,8 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { DATA_DIR, DEFAULT_DATA_DIR, DIST_DIR, PLUGINS_DIR, PROJECT_ROOT, PUBLIC_DIR, SERVER_ROOT } from '../server/paths.js';
+import { assertSafeDataWrite, DATA_DIR, DEFAULT_DATA_DIR, DIST_DIR, PLUGINS_DIR, PROJECT_ROOT, PUBLIC_DIR, SERVER_ROOT } from '../server/paths.js';
+import { writeJsonAtomically } from '../server/core/store.js';
 
 const expectedRepoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -30,4 +31,15 @@ test('server/paths resolves repo-relative directories consistently', () => {
     { encoding: 'utf8', env }
   );
   assert.equal(unpatchedDataDir, path.join(expectedRepoRoot, 'server', 'data'));
+});
+
+test('JARVIS_TEST=1 refuses writes into real server/data', async () => {
+  assert.throws(
+    () => assertSafeDataWrite(path.join(DEFAULT_DATA_DIR, 'state.json')),
+    /Refusing to write inside real server\/data/
+  );
+  await assert.rejects(
+    () => writeJsonAtomically(path.join(DEFAULT_DATA_DIR, 'state.json'), {}),
+    /Refusing to write inside real server\/data/
+  );
 });

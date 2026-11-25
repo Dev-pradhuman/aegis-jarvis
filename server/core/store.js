@@ -4,10 +4,10 @@ import path from 'node:path';
 import { failRun } from './runEngine.js';
 import { DEFAULT_APPROVAL_POLICY } from '../safety/approvalPolicy.js';
 import { expirePendingApprovals } from '../safety/approvalExpiry.js';
-import { DATA_DIR } from '../paths.js';
+import { assertSafeDataWrite, DATA_DIR } from '../paths.js';
 
-const root = DATA_DIR;
-const file = path.join(root, 'state.json');
+const activeRoot = () => process.env.JARVIS_DATA_DIR || DATA_DIR;
+const stateFilePath = () => path.join(activeRoot(), 'state.json');
 const seed = {
   runtime: { startedAt: new Date().toISOString(), usage: { requests: 0, tokens: 0, cost: 0 }, latency: { routerMs: 0, modelMs: 0, toolMs: 0, policyMs: 0, databaseMs: 0, totalMs: 0, samples: 0 } },
   provider: { id: 'local', label: 'Local model', model: 'qwen3:4b', baseUrl: 'http://127.0.0.1:11434/v1', configured: false },
@@ -31,6 +31,7 @@ let statePromise;
 let updateQueue = Promise.resolve();
 
 export async function writeJsonAtomically(target, value) {
+  assertSafeDataWrite(target);
   const temporary = `${target}.${process.pid}.${crypto.randomUUID()}.tmp`;
   try {
     await writeFile(temporary, JSON.stringify(value, null, 2), { encoding: 'utf8', mode: 0o600, flag: 'wx' });
@@ -53,6 +54,9 @@ export function recoverInterruptedRuns(runs = []) {
 }
 
 async function load() {
+  const root = activeRoot();
+  const file = stateFilePath();
+  assertSafeDataWrite(root);
   await mkdir(root, { recursive: true });
   try {
     const parsed = JSON.parse(await readFile(file, 'utf8'));
@@ -157,7 +161,7 @@ export async function updateState(mutator) {
     const current = await getState();
     const next = await mutator(current) || current;
     pruneState(next);
-    await writeJsonAtomically(file, next);
+    await writeJsonAtomically(stateFilePath(), next);
     statePromise = Promise.resolve(next);
     return next;
   });

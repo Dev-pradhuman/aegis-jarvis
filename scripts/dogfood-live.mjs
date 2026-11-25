@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const BASE_URL = process.env.JARVIS_URL || 'http://127.0.0.1:8787';
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const stateFile = path.join(projectRoot, 'server', 'data', 'state.json');
+const stateFile = path.join(process.env.JARVIS_DATA_DIR || path.join(projectRoot, 'server', 'data'), 'state.json');
 
 console.log('============================================================');
 console.log(`🚀 STARTING AEGIS-JARVIS LIVE USER DOGFOODING SUITE`);

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_DATA_DIR, PROJECT_ROOT } from '../paths.js';
+import { assertSafeDataWrite, DEFAULT_DATA_DIR, PROJECT_ROOT } from '../paths.js';
 
 const projectRoot = PROJECT_ROOT;
 const legacyEnvFile = path.join(projectRoot, '.env.local');
@@ -50,6 +50,7 @@ export function saveConfig(values = {}) {
     if (values[key] !== undefined && String(values[key]).length) process.env[key] = String(values[key]);
     if ((existingKeys.has(key) || values[key] !== undefined && String(values[key]).length) && process.env[key]) lines.push(`${key}=${JSON.stringify(process.env[key])}`);
   }
+  assertSafeDataWrite(envFile);
   fs.mkdirSync(path.dirname(envFile), { recursive: true });
   fs.writeFileSync(envFile, `${lines.join('\n')}\n`, { encoding: 'utf8', mode: 0o600 });
   fs.chmodSync(envFile, 0o600);
