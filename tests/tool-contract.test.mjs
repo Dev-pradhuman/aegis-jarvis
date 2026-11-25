@@ -26,16 +26,30 @@ test('exact approval cannot be reused for a different command', async () => {
   await assert.rejects(executeTool('command.execute', { command: 'node -v' }, { approval }), /bound to the exact/);
 });
 
-test('local API accepts local frontend origins and rejects foreign origins and hosts', () => {
+test('local API accepts local frontend origins and rejects foreign origins and hosts', (t) => {
+  const prevRemoteBind = process.env.JARVIS_REMOTE_BIND;
+  delete process.env.JARVIS_REMOTE_BIND;
+  t.after(() => {
+    if (prevRemoteBind === undefined) delete process.env.JARVIS_REMOTE_BIND;
+    else process.env.JARVIS_REMOTE_BIND = prevRemoteBind;
+  });
   assert.equal(requestOriginAllowed({ headers: { host: '127.0.0.1:8787', origin: 'http://localhost:5173' } }), true);
   assert.equal(requestOriginAllowed({ headers: { host: '[::1]:8787', origin: 'http://[::1]:5173' } }), true);
   assert.equal(requestOriginAllowed({ headers: { host: '127.0.0.1:8787', origin: 'https://evil.example' } }), false);
   assert.equal(requestOriginAllowed({ headers: { host: 'evil.example:8787' } }), false);
+});
+
 test('requestOriginAllowed rejects foreign Origin', () => {
   assert.equal(requestOriginAllowed({ headers: { host: 'localhost:8787', origin: 'https://evil.com' } }), false);
 });
 
-test('requestOriginAllowed rejects rebinding-style Host header', () => {
+test('requestOriginAllowed rejects rebinding-style Host header', (t) => {
+  const prevRemoteBind = process.env.JARVIS_REMOTE_BIND;
+  delete process.env.JARVIS_REMOTE_BIND;
+  t.after(() => {
+    if (prevRemoteBind === undefined) delete process.env.JARVIS_REMOTE_BIND;
+    else process.env.JARVIS_REMOTE_BIND = prevRemoteBind;
+  });
   assert.equal(requestOriginAllowed({ headers: { host: 'malicious-local-dns-rebind.com:8787' } }), false);
 });
 
@@ -44,6 +58,4 @@ test('requestOriginAllowed requires Referer for state-changing browser requests 
   assert.equal(requestOriginAllowed({ method: 'POST', headers: { host: 'localhost:8787', 'sec-fetch-mode': 'cors', referer: 'https://evil.com/page' } }), false); // Foreign Referer
   assert.equal(requestOriginAllowed({ method: 'POST', headers: { host: 'localhost:8787', 'sec-fetch-mode': 'cors', referer: 'http://localhost:5173/page' } }), true); // Local Referer
   assert.equal(requestOriginAllowed({ method: 'POST', headers: { host: 'localhost:8787' } }), true); // Non-browser request
-});
-
 });

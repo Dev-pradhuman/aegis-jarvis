@@ -4,6 +4,7 @@ import { executeModelToolLoop } from '../server/brain/modelToolLoop.js';
 import { executeModelPool } from '../server/brain/modelPool.js';
 import { routeRequest } from '../server/core/router.js';
 import { classifyForModel } from '../server/brain/modelRouting.js';
+import { localWindowsAvailable } from '../server/core/registry.js';
 // These provider calls use mocked responses. Explicitly opt into the paid-policy path here.
 process.env.ZERO_SPEND_MODE = 'false';
 process.env.ALLOW_PAID_API_USAGE = 'true';
@@ -62,28 +63,30 @@ test('natural language prompts missing router regexes fall back to model loop wi
   const origComposio = process.env.COMPOSIO_API_KEY;
   process.env.COMPOSIO_API_KEY = 'test-key';
   try {
-    // 1. Natural language window focus
-    const focusQuery = 'can you focus my terminal window';
-    assert.equal(routeRequest(focusQuery).route, 'MODEL');
-    assert.equal(classifyForModel(focusQuery).requiresTools, true);
+    // 1. Natural language window focus (only enabled when a local Linux desktop session exists)
+    if (localWindowsAvailable()) {
+      const focusQuery = 'can you focus my terminal window';
+      assert.equal(routeRequest(focusQuery).route, 'MODEL');
+      assert.equal(classifyForModel(focusQuery).requiresTools, true);
 
-    const windowCalls = [];
-    const windowModel = async (input) => {
-      if (input.messagesOverride.length === 1) {
-        assert.ok(input.toolSpecs.some((s) => s.function.name === 'windows__focus'), 'windows__focus should be in toolSpecs');
-        assert.ok(!input.toolSpecs.some((s) => s.function.name === 'command__execute'), 'command__execute must not be in toolSpecs');
-        return { reply: '', toolCalls: [{ id: 'call-focus', function: { name: 'windows__focus', arguments: JSON.stringify({ target: { name: 'terminal' } }) } }] };
-      }
-      return { reply: 'Terminal is focused.', toolCalls: [] };
-    };
-    const windowInvoke = async (_state, req) => {
-      windowCalls.push(req);
-      return { status: 200, body: { ok: true, toolId: req.toolId, data: { window: { windowId: 'win-term', title: 'Terminal' } } } };
-    };
-    const windowResult = await executeModelToolLoop({ request: focusQuery, context: [], state: {} }, { model: windowModel, invoke: windowInvoke });
-    assert.equal(windowResult.reply, 'Terminal is focused.');
-    assert.equal(windowCalls[0].toolId, 'windows.focus');
-    assert.equal(windowResult.executedToolCalls[0].status, 'completed');
+      const windowCalls = [];
+      const windowModel = async (input) => {
+        if (input.messagesOverride.length === 1) {
+          assert.ok(input.toolSpecs.some((s) => s.function.name === 'windows__focus'), 'windows__focus should be in toolSpecs');
+          assert.ok(!input.toolSpecs.some((s) => s.function.name === 'command__execute'), 'command__execute must not be in toolSpecs');
+          return { reply: '', toolCalls: [{ id: 'call-focus', function: { name: 'windows__focus', arguments: JSON.stringify({ target: { name: 'terminal' } }) } }] };
+        }
+        return { reply: 'Terminal is focused.', toolCalls: [] };
+      };
+      const windowInvoke = async (_state, req) => {
+        windowCalls.push(req);
+        return { status: 200, body: { ok: true, toolId: req.toolId, data: { window: { windowId: 'win-term', title: 'Terminal' } } } };
+      };
+      const windowResult = await executeModelToolLoop({ request: focusQuery, context: [], state: {} }, { model: windowModel, invoke: windowInvoke });
+      assert.equal(windowResult.reply, 'Terminal is focused.');
+      assert.equal(windowCalls[0].toolId, 'windows.focus');
+      assert.equal(windowResult.executedToolCalls[0].status, 'completed');
+    }
 
     // 2. Natural language calendar query
     const calQuery = 'tell me what is on my calendar today';

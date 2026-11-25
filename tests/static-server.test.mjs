@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { DIST_DIR, PUBLIC_DIR } from '../server/paths.js';
 import { serveStatic } from '../server/staticServer.js';
 import { routeRequest } from '../server/core/router.js';
 
@@ -52,7 +55,10 @@ test('serveStatic returns 404 for missing files in /assets/', async () => {
   assert.equal(statusCode, 404);
 });
 
-test('serveStatic serves index.html for root / and SPA routes like ?mode=island', async () => {
+test('serveStatic serves index.html for root / and SPA routes like ?mode=island', async (t) => {
+  if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
+    return t.skip('dist/index.html not built yet (run npm run build)');
+  }
   let statusCode = 0;
   let headers = {};
   const req = { method: 'GET' };
@@ -76,7 +82,10 @@ test('serveStatic serves index.html for root / and SPA routes like ?mode=island'
   assert.equal(headers['content-type'], 'text/html; charset=utf-8');
 });
 
-test('serveStatic handles HEAD requests with headers and no body stream', async () => {
+test('serveStatic handles HEAD requests with headers and no body stream', async (t) => {
+  if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
+    return t.skip('dist/index.html not built yet (run npm run build)');
+  }
   let statusCode = 0;
   let headers = {};
   let ended = false;
@@ -92,7 +101,10 @@ test('serveStatic handles HEAD requests with headers and no body stream', async 
   assert.equal(ended, true);
 });
 
-test('serveStatic serves .mp4 with video/mp4 MIME and accepts range requests', async () => {
+test('serveStatic serves .mp4 with video/mp4 MIME and accepts range requests', async (t) => {
+  if (!fs.existsSync(path.join(PUBLIC_DIR, 'galaxy', 'blackhole.mp4'))) {
+    return t.skip('public/galaxy/blackhole.mp4 not present in checkout');
+  }
   let statusCode = 0;
   let headers = {};
   let ended = false;

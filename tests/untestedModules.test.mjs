@@ -71,7 +71,11 @@ test('screenUnderstanding', async (t) => {
   const { describeScreen, locateElement, readRegion } = await import('../server/perception/screenUnderstanding.js');
 
   const originalCapture = osPlatform.screen.capture;
+  const originalWindow = osPlatform.window;
+  const originalWindowsGetActive = osPlatform.windows?.getActive;
   osPlatform.screen.capture = async () => ({ path: '/tmp/screen.png', timestamp: '2026-01-01' });
+  osPlatform.window = { ...(osPlatform.window || {}), getActive: async () => ({ title: 'Safe Test Window', appId: 'test-app' }) };
+  if (osPlatform.windows) osPlatform.windows.getActive = async () => ({ title: 'Safe Test Window', appId: 'test-app' });
 
   const mockFetch = async (url, options) => {
     if (url.endsWith('/models')) {
@@ -101,6 +105,9 @@ test('screenUnderstanding', async (t) => {
     assert.strictEqual(read.text, '');
   } finally {
     osPlatform.screen.capture = originalCapture;
+    if (originalWindow === undefined) delete osPlatform.window;
+    else osPlatform.window = originalWindow;
+    if (osPlatform.windows && originalWindowsGetActive !== undefined) osPlatform.windows.getActive = originalWindowsGetActive;
     delete process.env.OPENROUTER_API_KEY;
   }
 });
