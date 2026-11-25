@@ -45,7 +45,7 @@ import { unattendedTool, unattendedTools } from '../safety/toolPolicy.js';
 import { brainCatalog } from '../brainSources.js';
 import { detectedCliSources, discoverBrainModels, ollamaRuntimeStatus, testBrainSource } from '../brainService.js';
 import { publicProviderPresets, presetFor } from '../providerPresets.js';
-import { isCameraActive, engageKillSwitch, resetKillSwitch } from '../cameraUnderstanding.js';
+import { isCameraActive, engageKillSwitch, resetKillSwitch } from '../perception/cameraUnderstanding.js';
 import {
   getVisionSettings,
   updateVisionSettings,
@@ -56,7 +56,7 @@ import {
   grantScreenConsent,
   grantCameraConsent,
   grantCloudConsent,
-} from '../visionState.js';
+} from '../perception/visionState.js';
 
 export default async function deviceRoutes(req, res, url, state, ctx) {
   const { json, body, recordActivity, modelFailureReply, publicProvider, connectionStatus, authorized, uptimeSeconds, desktopErrorStatus, processSchedulerTick, lastSchedulerTick, schedulerEnabled, schedulerInterval, port } = ctx;

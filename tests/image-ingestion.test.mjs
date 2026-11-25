@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ingestImage } from '../server/imageIngestion.js';
+import { ingestImage } from '../server/perception/imageIngestion.js';
 
 test('WP2: Image Ingestion', async (t) => {
   await t.test('enforces byte cap', async () => {

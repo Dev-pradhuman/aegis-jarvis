@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { setLastVisualCapture, clearLastVisualCapture } from '../server/visionState.js';
+import { setLastVisualCapture, clearLastVisualCapture } from '../server/perception/visionState.js';
 
 test('A4 - Timeout Warnings test', async (t) => {
   let warnings = [];

@@ -18,9 +18,9 @@ import {
   hasCameraConsent,
   consumeCameraConsent,
   resetConsents
-} from '../server/visionState.js';
-import { describeScreen } from '../server/screenUnderstanding.js';
-import { describeCamera } from '../server/cameraUnderstanding.js';
+} from '../server/perception/visionState.js';
+import { describeScreen } from '../server/perception/screenUnderstanding.js';
+import { describeCamera } from '../server/perception/cameraUnderstanding.js';
 
 test('WP8: Vision Intent Mapping in router.js', () => {
   const screenQueries = [

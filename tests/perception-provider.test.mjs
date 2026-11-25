@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LocalOllamaMultimodalProvider, perceive } from '../server/perceptionProvider.js';
+import { LocalOllamaMultimodalProvider, perceive } from '../server/perception/perceptionProvider.js';
 
 test('WP2: LocalOllamaMultimodalProvider local-only enforcement test', async (t) => {
   const provider = new LocalOllamaMultimodalProvider({ baseUrl: 'http://localhost:11434' });

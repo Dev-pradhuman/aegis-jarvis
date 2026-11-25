@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { isTestEnvironment } from '../server/visionState.js';
+import { isTestEnvironment } from '../server/perception/visionState.js';
 
 test('isTestEnvironment', (t) => {
   const originalEnv = process.env.JARVIS_TEST;

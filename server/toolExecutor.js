@@ -28,9 +28,9 @@ import { generateMedia } from './mediaGeneration.js';
 import { reminderAction } from './reminders.js';
 import { resolveKnownSiteOrDomain } from './router.js';
 
-import { describeScreen, locateElement, readRegion } from './screenUnderstanding.js';
+import { describeScreen, locateElement, readRegion } from './perception/screenUnderstanding.js';
 
-import { describeCamera } from './cameraUnderstanding.js';
+import { describeCamera } from './perception/cameraUnderstanding.js';
 import { generateMorningBriefing } from './morningBriefing.js';
 import { PROJECT_ROOT } from './paths.js';
 

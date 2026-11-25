@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LocalOllamaMultimodalProvider, FakePerceptionProvider, perceive } from '../server/perceptionProvider.js';
+import { LocalOllamaMultimodalProvider, FakePerceptionProvider, perceive } from '../server/perception/perceptionProvider.js';
 import { warmUpLocalModels } from '../server/brainService.js';
 import { brainCatalog } from '../server/brainSources.js';
 import { spawnSync } from 'node:child_process';

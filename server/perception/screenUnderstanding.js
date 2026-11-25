@@ -1,4 +1,4 @@
-import { osPlatform } from './platform/index.js';
+import { osPlatform } from '../platform/index.js';
 import fs from 'node:fs/promises';
 import { getVisionSettings, setLooking, setLastVisualCapture, hasScreenConsent, consumeScreenConsent, isTestEnvironment, hasCloudConsent, consumeCloudConsent } from './visionState.js';
 

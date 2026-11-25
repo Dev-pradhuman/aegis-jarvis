@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { executeModelPool } from '../server/modelPool.js';
-import { CloudPerceptionProvider, perceive } from '../server/perceptionProvider.js';
+import { CloudPerceptionProvider, perceive } from '../server/perception/perceptionProvider.js';
 import { reminderAction } from '../server/reminders.js';
 import { getTool } from '../server/registry.js';
 import { validateToolInput } from '../server/toolSchema.js';

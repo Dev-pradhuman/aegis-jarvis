@@ -41,7 +41,7 @@ test('agentManager functions', async (t) => {
 test('cameraUnderstanding', async (t) => {
   resetCaches();
   const { osPlatform } = await import('../server/platform/index.js');
-  const { describeCamera } = await import('../server/cameraUnderstanding.js');
+  const { describeCamera } = await import('../server/perception/cameraUnderstanding.js');
   
   const originalCapture = osPlatform.camera.capture;
   osPlatform.camera.capture = async () => ({ path: '/tmp/cam.jpg', timestamp: '2026-01-01' });
@@ -68,7 +68,7 @@ test('cameraUnderstanding', async (t) => {
 test('screenUnderstanding', async (t) => {
   resetCaches();
   const { osPlatform } = await import('../server/platform/index.js');
-  const { describeScreen, locateElement, readRegion } = await import('../server/screenUnderstanding.js');
+  const { describeScreen, locateElement, readRegion } = await import('../server/perception/screenUnderstanding.js');
 
   const originalCapture = osPlatform.screen.capture;
   osPlatform.screen.capture = async () => ({ path: '/tmp/screen.png', timestamp: '2026-01-01' });

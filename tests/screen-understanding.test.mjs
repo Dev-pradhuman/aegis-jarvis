@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { describeScreen, locateElement, readRegion } from '../server/screenUnderstanding.js';
+import { describeScreen, locateElement, readRegion } from '../server/perception/screenUnderstanding.js';
 import { osPlatform } from '../server/platform/index.js';
 
 test('WP3: Screen understanding', async (t) => {

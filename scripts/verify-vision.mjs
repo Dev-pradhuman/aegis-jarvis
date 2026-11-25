@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-import { describeScreen } from '../server/screenUnderstanding.js';
-import { describeCamera, lockCamera, unlockCamera } from '../server/cameraUnderstanding.js';
-import { perceive } from '../server/perceptionProvider.js';
-import { grantScreenConsent, grantCameraConsent } from '../server/visionState.js';
+import { describeScreen } from '../server/perception/screenUnderstanding.js';
+import { describeCamera, lockCamera, unlockCamera } from '../server/perception/cameraUnderstanding.js';
+import { perceive } from '../server/perception/perceptionProvider.js';
+import { grantScreenConsent, grantCameraConsent } from '../server/perception/visionState.js';
 import { osPlatform } from '../server/platform/index.js';
 import fs from 'node:fs/promises';
 

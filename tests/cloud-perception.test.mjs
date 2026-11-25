@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { describeScreen } from '../server/screenUnderstanding.js';
-import { updateVisionSettings, resetConsents, grantCloudConsent, grantScreenConsent } from '../server/visionState.js';
+import { describeScreen } from '../server/perception/screenUnderstanding.js';
+import { updateVisionSettings, resetConsents, grantCloudConsent, grantScreenConsent } from '../server/perception/visionState.js';
 
 test('describeScreen requires explicit consent for cloud capture', async () => {
     updateVisionSettings({ enabled: true, cloudPerceptionEnabled: true, blocklist: [] });

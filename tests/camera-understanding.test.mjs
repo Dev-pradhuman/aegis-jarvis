@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { describeCamera, isCameraActive, engageKillSwitch, resetKillSwitch, lockCamera, unlockCamera } from '../server/cameraUnderstanding.js';
+import { describeCamera, isCameraActive, engageKillSwitch, resetKillSwitch, lockCamera, unlockCamera } from '../server/perception/cameraUnderstanding.js';
 import { osPlatform } from '../server/platform/index.js';
 
 test('WP4: Camera Understanding', async (t) => {
