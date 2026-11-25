@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { classifyExecutionTier } from '../server/safety/executionTier.js';
-import { executeBrainWorkflow } from '../server/brainWorkflow.js';
-import { openWebAiSession, runWebAi } from '../server/webAiProvider.js';
+import { executeBrainWorkflow } from '../server/brain/brainWorkflow.js';
+import { openWebAiSession, runWebAi } from '../server/brain/webAiProvider.js';
 import { routeRequest } from '../server/router.js';
 import { paidApiUsageEnabled, pricingClass, zeroSpendEligible } from '../server/safety/spendPolicy.js';
-import { executeModelPool } from '../server/modelPool.js';
+import { executeModelPool } from '../server/brain/modelPool.js';
 
 const route = { primaryModel: 'agent_brain', supportModels: [] };
 const response = (tier) => ({ reply: tier, provider: tier, logicalModel: tier, routingTelemetry: { providerAttempts: [] } });

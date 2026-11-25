@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { executeModelPool } from '../server/modelPool.js';
+import { executeModelPool } from '../server/brain/modelPool.js';
 import { CloudPerceptionProvider, perceive } from '../server/perception/perceptionProvider.js';
 import { reminderAction } from '../server/reminders.js';
 import { getTool } from '../server/registry.js';
 import { validateToolInput } from '../server/toolSchema.js';
 import { unattendedTools, modelCallableTools } from '../server/safety/toolPolicy.js';
-import { assembleModelContext } from '../server/contextAssembler.js';
+import { assembleModelContext } from '../server/brain/contextAssembler.js';
 import { VoicePipeline } from '../server/voice/voicePipeline.js';
 import { routeRequest } from '../server/router.js';
 

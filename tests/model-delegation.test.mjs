@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { executeModelDelegation } from '../server/modelDelegation.js';
-import { classifyForModel } from '../server/modelRouting.js';
+import { executeModelDelegation } from '../server/brain/modelDelegation.js';
+import { classifyForModel } from '../server/brain/modelRouting.js';
 
 test('media coding request delegates perception before coding', () => {
   const route = classifyForModel('fix this repository error', { hasMedia: true });

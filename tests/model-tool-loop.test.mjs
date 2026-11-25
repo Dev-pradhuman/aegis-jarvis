@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { executeModelToolLoop } from '../server/modelToolLoop.js';
-import { executeModelPool } from '../server/modelPool.js';
+import { executeModelToolLoop } from '../server/brain/modelToolLoop.js';
+import { executeModelPool } from '../server/brain/modelPool.js';
 import { routeRequest } from '../server/router.js';
-import { classifyForModel } from '../server/modelRouting.js';
+import { classifyForModel } from '../server/brain/modelRouting.js';
 // These provider calls use mocked responses. Explicitly opt into the paid-policy path here.
 process.env.ZERO_SPEND_MODE = 'false';
 process.env.ALLOW_PAID_API_USAGE = 'true';

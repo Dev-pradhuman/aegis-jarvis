@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assembleModelContext } from '../server/contextAssembler.js';
+import { assembleModelContext } from '../server/brain/contextAssembler.js';
 import { embed } from '../server/memory/vectorSearch.js';
 
 function withContextEnv(values, fn) {

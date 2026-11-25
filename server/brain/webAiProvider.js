@@ -1,4 +1,4 @@
-import { browserManager } from './browser/index.js';
+import { browserManager } from '../browser/index.js';
 import { sites, BROWSER_PROVIDER_WARNING } from './browserProvidersConfig.js';
 
 // These adapters use only visible page controls and the existing BrowserManager.

@@ -1,11 +1,11 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import readline from 'node:readline';
-import { ensureMcpConfig, ensureIsolatedAgyProfile, DEFAULT_CLI_HOME, DEFAULT_CLI_WORKSPACE } from './integrations/mcpBridge.js';
-import { getState, updateState, activityEntry } from './store.js';
-import { createRun, addRunStep, transitionRun, completeRun, failRun } from './runEngine.js';
-import { pluginManager } from './integrations/pluginManager.js';
-import { PROJECT_ROOT } from './paths.js';
+import { ensureMcpConfig, ensureIsolatedAgyProfile, DEFAULT_CLI_HOME, DEFAULT_CLI_WORKSPACE } from '../integrations/mcpBridge.js';
+import { getState, updateState, activityEntry } from '../store.js';
+import { createRun, addRunStep, transitionRun, completeRun, failRun } from '../runEngine.js';
+import { pluginManager } from '../integrations/pluginManager.js';
+import { PROJECT_ROOT } from '../paths.js';
 
 const DEFAULT_PROJECT_ROOT = PROJECT_ROOT;
 

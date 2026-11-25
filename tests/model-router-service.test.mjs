@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { selectLogicalModelWithClassifier } from '../server/modelRouterService.js';
+import { selectLogicalModelWithClassifier } from '../server/brain/modelRouterService.js';
 
 test('obvious general request uses Muse Spark in Normal mode without a classifier call', async () => {
   let calls = 0;

@@ -3,9 +3,9 @@ import test from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createBrainCatalog } from '../server/brainSources.js';
-import { executeModelPool, configuredPools } from '../server/modelPool.js';
-import { detectedCliSources, discoverBrainModels, ollamaRuntimeStatus, testBrainSource } from '../server/brainService.js';
+import { createBrainCatalog } from '../server/brain/brainSources.js';
+import { executeModelPool, configuredPools } from '../server/brain/modelPool.js';
+import { detectedCliSources, discoverBrainModels, ollamaRuntimeStatus, testBrainSource } from '../server/brain/brainService.js';
 
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jarvis-brain-'));

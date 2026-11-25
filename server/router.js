@@ -1,5 +1,5 @@
 import { isSpotifyInstalled } from './integrations/spotify.js';
-import { findMatchingSkillsSync } from './skillsEngine.js';
+import { findMatchingSkillsSync } from './brain/skillsEngine.js';
 
 export const KNOWN_SITES = {
   instagram: { url: 'https://www.instagram.com', label: 'Instagram' },

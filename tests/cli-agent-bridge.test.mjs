@@ -5,7 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-import { stripAnsi, formatTextForSpeech, CliAgentBridge } from '../server/cliAgentBridge.js';
+import { stripAnsi, formatTextForSpeech, CliAgentBridge } from '../server/brain/cliAgentBridge.js';
 import { ensureMcpConfig, ensureIsolatedAgyProfile, getMcpToolDefinitions, DEFAULT_CLI_HOME, DEFAULT_CLI_WORKSPACE } from '../server/integrations/mcpBridge.js';
 import { routeRequest } from '../server/router.js';
 

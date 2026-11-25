@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { routeRequest, cleanConversationalPrompt } from '../server/router.js';
-import { DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_VISION_MODEL, localOllamaPool } from '../server/modelPool.js';
-import { canUseLocalStage, executeBrainWorkflow } from '../server/brainWorkflow.js';
+import { DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_VISION_MODEL, localOllamaPool } from '../server/brain/modelPool.js';
+import { canUseLocalStage, executeBrainWorkflow } from '../server/brain/brainWorkflow.js';
 
 test('AC1: Dual Ollama model constants and local pool definitions', () => {
   assert.equal(DEFAULT_OLLAMA_MODEL, 'maternion/spark-x2.5-heretic:4b');

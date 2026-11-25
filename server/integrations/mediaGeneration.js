@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fetchWithCredentialRotation } from '../credentialPool.js';
+import { fetchWithCredentialRotation } from '../brain/credentialPool.js';
 import { assertPaidApiAllowed } from '../safety/spendPolicy.js';
 import { DEFAULT_DATA_DIR } from '../paths.js';
 

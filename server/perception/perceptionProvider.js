@@ -134,7 +134,7 @@ export class CloudPerceptionProvider {
   async generate(prompt, imageBuffer, fetchImpl = fetch) {
     this.status = 'loaded';
     try {
-      const { executeModelPool } = await import('../modelPool.js');
+      const { executeModelPool } = await import('../brain/modelPool.js');
       const result = await executeModelPool({
         logicalModel: 'perception',
         requiredModality: 'image',

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LocalOllamaMultimodalProvider, FakePerceptionProvider, perceive } from '../server/perception/perceptionProvider.js';
-import { warmUpLocalModels } from '../server/brainService.js';
-import { brainCatalog } from '../server/brainSources.js';
+import { warmUpLocalModels } from '../server/brain/brainService.js';
+import { brainCatalog } from '../server/brain/brainSources.js';
 import { spawnSync } from 'node:child_process';
 
 test('WP6: Resource budget and model lifecycle', async (t) => {

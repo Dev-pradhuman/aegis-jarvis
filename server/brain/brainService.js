@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { brainCatalog } from './brainSources.js';
 import { presetFor } from './providerPresets.js';
-import { paidApiUsageEnabled, pricingClass } from './safety/spendPolicy.js';
+import { paidApiUsageEnabled, pricingClass } from '../safety/spendPolicy.js';
 
 const commands = [
   { id: 'codex', command: 'codex', label: 'Codex CLI' },

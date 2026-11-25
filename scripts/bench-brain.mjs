@@ -2,11 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import { selectLogicalModel } from '../server/modelRouting.js';
-import { assembleModelContext } from '../server/contextAssembler.js';
-import { executeModelToolLoop } from '../server/modelToolLoop.js';
-import { executeBrainWorkflow } from '../server/brainWorkflow.js';
-import { executeModelPool } from '../server/modelPool.js';
+import { selectLogicalModel } from '../server/brain/modelRouting.js';
+import { assembleModelContext } from '../server/brain/contextAssembler.js';
+import { executeModelToolLoop } from '../server/brain/modelToolLoop.js';
+import { executeBrainWorkflow } from '../server/brain/brainWorkflow.js';
+import { executeModelPool } from '../server/brain/modelPool.js';
 
 const ITERATIONS = 100;
 

@@ -14,9 +14,9 @@ import {
   parseSkillMd,
   clearSkillsCache,
   slugify,
-} from '../server/skillsEngine.js';
+} from '../server/brain/skillsEngine.js';
 import { routeRequest } from '../server/router.js';
-import { assembleModelContext } from '../server/contextAssembler.js';
+import { assembleModelContext } from '../server/brain/contextAssembler.js';
 
 test('SkillsEngine: slugify converts titles to canonical url-friendly slugs', () => {
   assert.equal(slugify('Deploy Staging Environment'), 'deploy-staging-environment');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { safeWrite, safeEnd } from '../server/streamUtils.js';
 import { BrowserManager, BrowserError } from '../server/browser/BrowserManager.js';
 import { routeRequest } from '../server/router.js';
-import { assembleModelContext } from '../server/contextAssembler.js';
+import { assembleModelContext } from '../server/brain/contextAssembler.js';
 
 test('safeWrite and safeEnd handle broken and closed streams gracefully', () => {
   // Test destroyed stream

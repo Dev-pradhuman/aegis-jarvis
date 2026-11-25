@@ -302,4 +302,4 @@ export async function transcribeAudio(input = {}) {
     clearTimeout(timer);
   }
 }
-import { credentialEntries, fetchWithCredentialRotation } from '../credentialPool.js';
+import { credentialEntries, fetchWithCredentialRotation } from '../brain/credentialPool.js';

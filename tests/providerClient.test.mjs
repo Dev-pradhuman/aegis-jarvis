@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { providerForLogicalModel } from '../server/providerClient.js';
+import { providerForLogicalModel } from '../server/brain/providerClient.js';
 
 test('OpenCode emergency fallback translates logical model IDs to provider model IDs', () => {
   const provider = { id: 'opencode-zen', model: 'nvidia/nemotron-3.5-lightning:free' };

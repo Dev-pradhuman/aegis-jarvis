@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert';
 
 test('Warmup Guard', async (t) => {
-  const { warmUpLocalModels } = await import('../server/brainService.js');
+  const { warmUpLocalModels } = await import('../server/brain/brainService.js');
 
   await t.test('aborts when JARVIS_TEST=1', async () => {
     process.env.JARVIS_TEST = '1';

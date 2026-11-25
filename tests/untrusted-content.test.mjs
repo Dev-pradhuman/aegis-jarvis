@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assembleModelContext, wrapUntrustedContent } from '../server/contextAssembler.js';
+import { assembleModelContext, wrapUntrustedContent } from '../server/brain/contextAssembler.js';
 import { executeTool } from '../server/toolExecutor.js';
 
 test('WP5: Untrusted-content handling and prompt injection defense', async (t) => {

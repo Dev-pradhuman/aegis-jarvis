@@ -1,6 +1,6 @@
-import { embed } from './memory/vectorSearch.js';
-import { listTools } from './registry.js';
-import { selectRelevantTools } from './toolFilter.js';
+import { embed } from '../memory/vectorSearch.js';
+import { listTools } from '../registry.js';
+import { selectRelevantTools } from '../toolFilter.js';
 import { findMatchingSkillsSync, formatAllMatchingSkillsPrompt } from './skillsEngine.js';
 
 const DEFAULT_MAX_CHARS = 6000;

@@ -5,8 +5,8 @@ import path from 'node:path';
 import os from 'node:os';
 
 import { ensureDisplayEnvironment, PatchrightEngine } from '../server/browser/engines.js';
-import { assembleModelContext } from '../server/contextAssembler.js';
-import { classifyForModel } from '../server/modelRouting.js';
+import { assembleModelContext } from '../server/brain/contextAssembler.js';
+import { classifyForModel } from '../server/brain/modelRouting.js';
 import { routeRequest, parseWhatsAppRequest } from '../server/router.js';
 import { resolveApp, createLinuxApps, openDesktopUrl } from '../server/platform/linux/apps.js';
 

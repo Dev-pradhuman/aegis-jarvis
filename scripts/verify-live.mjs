@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { executeModelToolLoop } from '../server/modelToolLoop.js';
-import { brainCatalog, testBrainSource } from '../server/brainSources.js';
+import { executeModelToolLoop } from '../server/brain/modelToolLoop.js';
+import { brainCatalog, testBrainSource } from '../server/brain/brainSources.js';
 
 async function main() {
   console.log('Running verify:live kit...');

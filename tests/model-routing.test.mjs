@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { executeModelPool, failureClass, normalizeModality } from '../server/modelPool.js';
-import { selectLogicalModel } from '../server/modelRouting.js';
+import { executeModelPool, failureClass, normalizeModality } from '../server/brain/modelPool.js';
+import { selectLogicalModel } from '../server/brain/modelRouting.js';
 import { routeRequest } from '../server/router.js';
 
 const originalPools = process.env.MODEL_PROVIDER_POOLS;

@@ -1,4 +1,4 @@
-import { fetchWithCredentialRotation } from '../credentialPool.js';
+import { fetchWithCredentialRotation } from '../brain/credentialPool.js';
 
 export function pcmToWav(pcmBuffer, sampleRate = 16000, numChannels = 1, bitsPerSample = 16) {
     if (!Buffer.isBuffer(pcmBuffer)) {
