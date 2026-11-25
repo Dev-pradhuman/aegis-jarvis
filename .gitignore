@@ -63,5 +63,6 @@ agent/
 .claude/commands/
 .claude/skills/
 .claude/proven-config*
+.claude/.proven-config-version
 .claude/settings.json.bak-*
 .claude/settings.local.json
