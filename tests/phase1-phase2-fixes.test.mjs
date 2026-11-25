@@ -7,7 +7,7 @@ import { getTool } from '../server/registry.js';
 import { validateToolInput } from '../server/toolSchema.js';
 import { unattendedTools, modelCallableTools } from '../server/safety/toolPolicy.js';
 import { assembleModelContext } from '../server/contextAssembler.js';
-import { VoicePipeline } from '../server/voicePipeline.js';
+import { VoicePipeline } from '../server/voice/voicePipeline.js';
 import { routeRequest } from '../server/router.js';
 
 test('AC1: Screen Vision attachment encoding supports base64 images without REQUEST_ERROR', async () => {

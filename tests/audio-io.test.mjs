@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { AudioCapture, AudioPlayback } from '../server/audioIo.js';
+import { AudioCapture, AudioPlayback } from '../server/voice/audioIo.js';
 
 test('AudioCapture', async (t) => {
   await t.test('spawns capture process and stops gracefully', () => {

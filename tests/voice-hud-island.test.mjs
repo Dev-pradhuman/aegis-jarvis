@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VoicePipeline } from '../server/voicePipeline.js';
+import { VoicePipeline } from '../server/voice/voicePipeline.js';
 import { voiceRoutes } from '../server/routes/voice.js';
 import systemRoutes from '../server/routes/system.js';
 import fs from 'node:fs';

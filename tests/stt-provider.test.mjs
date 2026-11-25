@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { join } from 'node:path';
-import { WhisperProvider, FakeSTTProvider } from '../server/sttProvider.js';
+import { WhisperProvider, FakeSTTProvider } from '../server/voice/sttProvider.js';
 
 test('Whisper STT Provider', async (t) => {
   await t.test('fails cleanly when model is missing', async () => {

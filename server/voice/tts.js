@@ -1,4 +1,4 @@
-import { assertPaidApiAllowed, paidApiUsageEnabled } from './safety/spendPolicy.js';
+import { assertPaidApiAllowed, paidApiUsageEnabled } from '../safety/spendPolicy.js';
 
 const textValue = (value, max = 5000) => String(value || '').trim().slice(0, max);
 
@@ -302,4 +302,4 @@ export async function transcribeAudio(input = {}) {
     clearTimeout(timer);
   }
 }
-import { credentialEntries, fetchWithCredentialRotation } from './credentialPool.js';
+import { credentialEntries, fetchWithCredentialRotation } from '../credentialPool.js';

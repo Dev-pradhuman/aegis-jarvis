@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { MockWakeWordProvider } from '../server/wakeWordProvider.js';
-import { VoicePipeline } from '../server/voicePipeline.js';
+import { MockWakeWordProvider } from '../server/voice/wakeWordProvider.js';
+import { VoicePipeline } from '../server/voice/voicePipeline.js';
 
 test('Wake Word Provider', async (t) => {
   await t.test('detects wake word', () => {

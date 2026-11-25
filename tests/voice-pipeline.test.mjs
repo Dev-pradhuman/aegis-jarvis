@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { EventEmitter } from 'node:events';
-import { VoicePipeline } from '../server/voicePipeline.js';
+import { VoicePipeline } from '../server/voice/voicePipeline.js';
 
 class FakeAudioSource extends EventEmitter {
   emitData(chunk) {

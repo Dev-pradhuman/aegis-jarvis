@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { join } from 'node:path';
-import { PiperProvider } from '../server/ttsProvider.js';
+import { PiperProvider } from '../server/voice/ttsProvider.js';
 
 test('Piper TTS Provider', async (t) => {
   await t.test('fails when model is missing', async () => {

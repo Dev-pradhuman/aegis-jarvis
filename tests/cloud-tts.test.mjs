@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { FishAudioProvider } from '../server/cloudTTS.js';
-import { GroqWhisperProvider } from '../server/cloudSTT.js';
+import { FishAudioProvider } from '../server/voice/cloudTTS.js';
+import { GroqWhisperProvider } from '../server/voice/cloudSTT.js';
 import { createServer } from 'node:http';
 
 test('FishAudioProvider should fallback to Piper on 429', async () => {
@@ -66,7 +66,7 @@ import {
     setProviderCooldown,
     clearProviderCooldown,
     isProviderOnCooldown
-} from '../server/tts.js';
+} from '../server/voice/tts.js';
 
 test('detectReplyLanguage identifies English vs Hindi correctly', () => {
     assert.strictEqual(detectReplyLanguage('Hello, this is JARVIS.'), 'en');

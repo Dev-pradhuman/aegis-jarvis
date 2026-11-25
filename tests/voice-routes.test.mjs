@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { voiceRoutes } from '../server/routes/voice.js';
-import { VoicePipeline } from '../server/voicePipeline.js';
+import { VoicePipeline } from '../server/voice/voicePipeline.js';
 
 test('Voice Routes', async (t) => {
   const pipeline = new VoicePipeline({

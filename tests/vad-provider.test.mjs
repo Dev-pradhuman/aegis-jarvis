@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { EnergyVADProvider } from '../server/vadProvider.js';
+import { EnergyVADProvider } from '../server/voice/vadProvider.js';
 
 test('Energy VAD Provider', async (t) => {
   await t.test('detects end of speech after silence', () => {

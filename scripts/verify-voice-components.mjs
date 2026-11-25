@@ -1,7 +1,7 @@
-import { WhisperProvider } from '../server/sttProvider.js';
-import { PiperProvider } from '../server/ttsProvider.js';
-import { EnergyVADProvider } from '../server/vadProvider.js';
-import { AudioPlayback } from '../server/audioIo.js';
+import { WhisperProvider } from '../server/voice/sttProvider.js';
+import { PiperProvider } from '../server/voice/ttsProvider.js';
+import { EnergyVADProvider } from '../server/voice/vadProvider.js';
+import { AudioPlayback } from '../server/voice/audioIo.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 

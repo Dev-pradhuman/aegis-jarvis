@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WakeWordProvider, MockWakeWordProvider } from '../server/wakeWordProvider.js';
-import { EnergyVADProvider } from '../server/vadProvider.js';
-import { WhisperProvider } from '../server/sttProvider.js';
-import { PiperProvider } from '../server/ttsProvider.js';
+import { WakeWordProvider, MockWakeWordProvider } from '../server/voice/wakeWordProvider.js';
+import { EnergyVADProvider } from '../server/voice/vadProvider.js';
+import { WhisperProvider } from '../server/voice/sttProvider.js';
+import { PiperProvider } from '../server/voice/ttsProvider.js';
 import fs from 'node:fs/promises';
 
 test('WP7: Voice real-engine bring-up and configuration', async (t) => {

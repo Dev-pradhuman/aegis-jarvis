@@ -31,7 +31,7 @@ import { beginRun, errorRun, finishRun } from './orchestrator.js';
 import { transitionRun } from './runEngine.js';
 import { routeRequest } from './router.js';
 import { publicConfig, saveConfig } from './config.js';
-import { synthesizeSpeech, transcribeAudio, ttsStatus } from './tts.js';
+import { synthesizeSpeech, transcribeAudio, ttsStatus } from './voice/tts.js';
 import { downloadVideoJob, generateMedia, readGeneratedMedia, refreshVideoJob } from './mediaGeneration.js';
 import { composioStatus, composioToolRisk, createComposioConnectLink, listComposioAccounts, listComposioTools, validateComposioProjectKey } from './composioAdapter.js';
 import { complete as completeConfiguredProvider, providerForLogicalModel } from './providerClient.js';
@@ -118,13 +118,13 @@ function modelFailureReply(error, runId) {
   return `Model capacity is currently unavailable. Run ${runId} was preserved and can be resumed when a provider becomes available.`;
 }
 
-import { VoicePipeline } from './voicePipeline.js';
-import { AudioCapture, AudioPlayback } from './audioIo.js';
-import { WhisperProvider } from './sttProvider.js';
-import { GroqWhisperProvider } from './cloudSTT.js';
-import { PiperProvider } from './ttsProvider.js';
-import { WakeWordProvider } from './wakeWordProvider.js';
-import { EnergyVADProvider } from './vadProvider.js';
+import { VoicePipeline } from './voice/voicePipeline.js';
+import { AudioCapture, AudioPlayback } from './voice/audioIo.js';
+import { WhisperProvider } from './voice/sttProvider.js';
+import { GroqWhisperProvider } from './voice/cloudSTT.js';
+import { PiperProvider } from './voice/ttsProvider.js';
+import { WakeWordProvider } from './voice/wakeWordProvider.js';
+import { EnergyVADProvider } from './voice/vadProvider.js';
 import { voiceRoutes } from './routes/voice.js';
 import { cliAgentBridge } from './cliAgentBridge.js';
 import { pluginManager } from './pluginManager.js';

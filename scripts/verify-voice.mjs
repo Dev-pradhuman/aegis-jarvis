@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { EventEmitter } from 'node:events';
-import { VoicePipeline } from '../server/voicePipeline.js';
+import { VoicePipeline } from '../server/voice/voicePipeline.js';
 import readline from 'node:readline';
 
 // Usage Instructions:

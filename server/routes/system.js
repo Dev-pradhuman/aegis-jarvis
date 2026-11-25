@@ -27,7 +27,7 @@ import { beginRun, errorRun, finishRun } from '../orchestrator.js';
 import { transitionRun } from '../runEngine.js';
 import { routeRequest } from '../router.js';
 import { publicConfig, saveConfig } from '../config.js';
-import { synthesizeSpeech, transcribeAudio, ttsStatus } from '../tts.js';
+import { synthesizeSpeech, transcribeAudio, ttsStatus } from '../voice/tts.js';
 import { downloadVideoJob, generateMedia, readGeneratedMedia, refreshVideoJob } from '../mediaGeneration.js';
 import { composioStatus, composioToolRisk, createComposioConnectLink, listComposioAccounts, listComposioTools, validateComposioProjectKey, executeComposioTool } from '../composioAdapter.js';
 import { complete as completeConfiguredProvider, providerForLogicalModel } from '../providerClient.js';
