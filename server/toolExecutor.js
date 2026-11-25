@@ -22,7 +22,7 @@ import { planGroundedResearch } from './researchWorkflow.js';
 import { getTool } from './registry.js';
 import { pluginManager } from './pluginManager.js';
 import { validateToolInput, validateToolOutput } from './toolSchema.js';
-import { actionFingerprint } from './idempotency.js';
+import { actionFingerprint } from './safety/idempotency.js';
 import { diagnostics, researchSearch, searchMemory } from './systemModules.js';
 import { generateMedia } from './mediaGeneration.js';
 import { reminderAction } from './reminders.js';

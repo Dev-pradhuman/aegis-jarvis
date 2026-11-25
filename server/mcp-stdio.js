@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import readline from 'node:readline';
 import { invokeToolRequest } from './toolRuntime.js';
-import { unattendedTool, unattendedTools } from './toolPolicy.js';
+import { unattendedTool, unattendedTools } from './safety/toolPolicy.js';
 import { getState } from './store.js';
 
 const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });

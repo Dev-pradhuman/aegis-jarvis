@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { routeRequest } from '../server/router.js';
 import { invokeToolRequest } from '../server/toolRuntime.js';
-import { resolveApprovalRequest } from '../server/approvalContinuation.js';
+import { resolveApprovalRequest } from '../server/safety/approvalContinuation.js';
 import { createLinuxScreen } from '../server/platform/linux/screen.js';
 import { getTool } from '../server/registry.js';
 

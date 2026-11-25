@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fetchWithCredentialRotation } from './credentialPool.js';
-import { assertPaidApiAllowed } from './spendPolicy.js';
+import { assertPaidApiAllowed } from './safety/spendPolicy.js';
 import { DEFAULT_DATA_DIR } from './paths.js';
 
 const generatedRoot = path.join(DEFAULT_DATA_DIR, 'generated');

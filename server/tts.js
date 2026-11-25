@@ -1,4 +1,4 @@
-import { assertPaidApiAllowed, paidApiUsageEnabled } from './spendPolicy.js';
+import { assertPaidApiAllowed, paidApiUsageEnabled } from './safety/spendPolicy.js';
 
 const textValue = (value, max = 5000) => String(value || '').trim().slice(0, max);
 

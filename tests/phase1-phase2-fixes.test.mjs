@@ -5,7 +5,7 @@ import { CloudPerceptionProvider, perceive } from '../server/perceptionProvider.
 import { reminderAction } from '../server/reminders.js';
 import { getTool } from '../server/registry.js';
 import { validateToolInput } from '../server/toolSchema.js';
-import { unattendedTools, modelCallableTools } from '../server/toolPolicy.js';
+import { unattendedTools, modelCallableTools } from '../server/safety/toolPolicy.js';
 import { assembleModelContext } from '../server/contextAssembler.js';
 import { VoicePipeline } from '../server/voicePipeline.js';
 import { routeRequest } from '../server/router.js';

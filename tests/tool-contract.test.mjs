@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { listTools } from '../server/registry.js';
 import { executeTool, implementedToolIds } from '../server/toolExecutor.js';
-import { requestOriginAllowed } from '../server/requestSecurity.js';
-import { actionFingerprint } from '../server/idempotency.js';
+import { requestOriginAllowed } from '../server/safety/requestSecurity.js';
+import { actionFingerprint } from '../server/safety/idempotency.js';
 
 test('every advertised tool has a handler and valid execution contract', () => {
   const implemented = new Set(implementedToolIds);

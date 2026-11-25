@@ -1,6 +1,6 @@
 import { executeModelDelegation } from './modelDelegation.js';
 import { runWebAi } from './webAiProvider.js';
-import { classifyExecutionTier } from './executionTier.js';
+import { classifyExecutionTier } from './safety/executionTier.js';
 import { configuredPools } from './modelPool.js';
 import { brainCatalog } from './brainSources.js';
 

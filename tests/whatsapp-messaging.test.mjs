@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { getTool, listTools } from '../server/registry.js';
-import { unattendedTools } from '../server/toolPolicy.js';
+import { unattendedTools } from '../server/safety/toolPolicy.js';
 import { toolFilterSettings } from '../server/toolFilter.js';
 import { executeTool, implementedToolIds } from '../server/toolExecutor.js';
 import { sendWhatsAppWebMessage } from '../server/browser/whatsapp.js';

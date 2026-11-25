@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { resolveApprovalRequest } from '../server/approvalContinuation.js';
+import { resolveApprovalRequest } from '../server/safety/approvalContinuation.js';
 import { invokeToolRequest } from '../server/toolRuntime.js';
 import { runWorkflow, resumeWorkflowForApproval } from '../server/workflowEngine.js';
 import { addRunStep, createRun, transitionRun } from '../server/runEngine.js';

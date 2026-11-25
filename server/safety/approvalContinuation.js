@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
-import { activityEntry, getState, updateState } from './store.js';
-import { transitionRun } from './runEngine.js';
-import { errorRun, finishRun } from './orchestrator.js';
-import { invokeToolRequest } from './toolRuntime.js';
-import { resumeWorkflowForApproval } from './workflowEngine.js';
+import { activityEntry, getState, updateState } from '../store.js';
+import { transitionRun } from '../runEngine.js';
+import { errorRun, finishRun } from '../orchestrator.js';
+import { invokeToolRequest } from '../toolRuntime.js';
+import { resumeWorkflowForApproval } from '../workflowEngine.js';
 
 function chatOutcome(draft, run, approval, result, succeeded) {
   const tool = approval.pendingRequest?.toolId || approval.toolName;

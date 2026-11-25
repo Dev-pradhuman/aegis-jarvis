@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { findToolReplay, rememberToolResult } from '../server/idempotency.js';
+import { findToolReplay, rememberToolResult } from '../server/safety/idempotency.js';
 
 test('successful side effect can be replayed without executing it again', () => {
   const state = { toolExecutions: [] };

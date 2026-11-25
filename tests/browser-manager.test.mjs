@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BrowserManager, BrowserError, isStatefulDomain, STATEFUL_WEB_DOMAINS } from '../server/browser/BrowserManager.js';
 import { listTools } from '../server/registry.js';
-import { unattendedTools } from '../server/toolPolicy.js';
+import { unattendedTools } from '../server/safety/toolPolicy.js';
 
 function harness(options = {}) {
   const events = [];

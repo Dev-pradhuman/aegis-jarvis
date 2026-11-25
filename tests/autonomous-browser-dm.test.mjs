@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { executeModelToolLoop } from '../server/modelToolLoop.js';
 import { listTools } from '../server/registry.js';
-import { modelCallableTools } from '../server/toolPolicy.js';
+import { modelCallableTools } from '../server/safety/toolPolicy.js';
 import { selectRelevantTools, toolFilterSettings } from '../server/toolFilter.js';
 import { routeRequest } from '../server/router.js';
 import { classifyForModel } from '../server/modelRouting.js';

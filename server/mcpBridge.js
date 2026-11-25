@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { listTools } from './registry.js';
-import { unattendedTools } from './toolPolicy.js';
+import { unattendedTools } from './safety/toolPolicy.js';
 import { PROJECT_ROOT } from './paths.js';
 
 const execFileAsync = promisify(execFile);

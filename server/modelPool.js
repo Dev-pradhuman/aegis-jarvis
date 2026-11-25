@@ -6,7 +6,7 @@ import { modelRegistry } from './modelRouting.js';
 import { brainCatalog } from './brainSources.js';
 import { resolveAutoBrainModels } from './brainService.js';
 import { presetFor } from './providerPresets.js';
-import { paidApiUsageEnabled, zeroSpendEligible } from './spendPolicy.js';
+import { paidApiUsageEnabled, zeroSpendEligible } from './safety/spendPolicy.js';
 import { spawn } from 'node:child_process';
 
 const openRouterPool = (prefix, modelId, extra = {}) => ['OPENROUTER_API_KEY', ...Object.keys(process.env).filter((key) => /^OPENROUTER_API_KEY_\d+$/.test(key)).sort((a, b) => Number(a.match(/\d+$/)?.[0]) - Number(b.match(/\d+$/)?.[0]))].map((credentialRef, index) => ({ id: `${prefix}-${index + 1}`, provider: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', modelId, credentialRef, priority: 990_000, ...extra }));

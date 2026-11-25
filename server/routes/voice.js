@@ -1,4 +1,4 @@
-import { requestOriginAllowed } from '../requestSecurity.js';
+import { requestOriginAllowed } from '../safety/requestSecurity.js';
 
 const json = (res, status, body) => {
   res.writeHead(status, { 'content-type': 'application/json' });

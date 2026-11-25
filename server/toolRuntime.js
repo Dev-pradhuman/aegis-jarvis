@@ -3,13 +3,13 @@ import { activityEntry, updateState } from './store.js';
 import { getTool } from './registry.js';
 import { validateToolInput } from './toolSchema.js';
 import { executeTool } from './toolExecutor.js';
-import { actionFingerprint, findToolReplay, rememberToolResult, reserveToolAction } from './idempotency.js';
+import { actionFingerprint, findToolReplay, rememberToolResult, reserveToolAction } from './safety/idempotency.js';
 import { mcpActionHash } from './mcpDiscovery.js';
 import { messageActionHash } from './liveAdapters.js';
 import { composioActionHash, composioToolRisk } from './composioAdapter.js';
 import { osPlatform } from './platform/index.js';
 import { windowError } from './platform/linux/windows.js';
-import { approvalDecision } from './approvalPolicy.js';
+import { approvalDecision } from './safety/approvalPolicy.js';
 
 const inFlight = new Map();
 

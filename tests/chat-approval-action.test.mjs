@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveApprovalRequest } from '../server/approvalContinuation.js';
+import { resolveApprovalRequest } from '../server/safety/approvalContinuation.js';
 import { routeRequest } from '../server/router.js';
 
 test('resolveApprovalRequest handles approved and rejected outcomes', async () => {

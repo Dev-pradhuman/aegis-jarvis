@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { modelRegistry } from './modelRouting.js';
 import { presetFor, providerPresetRegistry } from './providerPresets.js';
-import { paidApiUsageEnabled } from './spendPolicy.js';
+import { paidApiUsageEnabled } from './safety/spendPolicy.js';
 import { DEFAULT_DATA_DIR } from './paths.js';
 
 const dataDir = DEFAULT_DATA_DIR;

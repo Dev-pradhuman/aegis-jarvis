@@ -31,7 +31,7 @@ async function fetchToolsFromDaemon() {
   // Fallback to internal registry
   try {
     const { listTools } = await import('../server/registry.js');
-    const { unattendedTools } = await import('../server/toolPolicy.js');
+    const { unattendedTools } = await import('../server/safety/toolPolicy.js');
     const tools = unattendedTools ? unattendedTools() : listTools();
     return tools.map((t) => ({
       name: t.id,

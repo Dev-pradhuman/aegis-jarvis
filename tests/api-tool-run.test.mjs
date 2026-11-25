@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { executeApiTool } from '../server/apiToolRun.js';
-import { resolveApprovalRequest } from '../server/approvalContinuation.js';
+import { resolveApprovalRequest } from '../server/safety/approvalContinuation.js';
 import { invokeToolRequest } from '../server/toolRuntime.js';
 
 function fixture() {

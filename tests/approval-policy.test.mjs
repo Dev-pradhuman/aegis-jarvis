@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { approvalDecision, validateApprovalRules } from '../server/approvalPolicy.js';
+import { approvalDecision, validateApprovalRules } from '../server/safety/approvalPolicy.js';
 import { invokeToolRequest } from '../server/toolRuntime.js';
 import { getTool } from '../server/registry.js';
 

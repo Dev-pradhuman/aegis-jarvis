@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { actionFingerprint } from './idempotency.js';
+import { actionFingerprint } from './safety/idempotency.js';
 import { getTool } from './registry.js';
 import { addRunStep, completeRun, createRun, failRun, transitionRun } from './runEngine.js';
 import { getState, updateState } from './store.js';
