@@ -1,14 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { listTools } from './registry.js';
 import { unattendedTools } from './toolPolicy.js';
+import { PROJECT_ROOT } from './paths.js';
 
 const execFileAsync = promisify(execFile);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_PROJECT_ROOT = path.resolve(__dirname, '..');
+const DEFAULT_PROJECT_ROOT = PROJECT_ROOT;
 
 /**
  * Returns formatted MCP tool definitions from JARVIS's tool registry.

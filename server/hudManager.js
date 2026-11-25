@@ -1,5 +1,6 @@
 import { spawn, execSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { PROJECT_ROOT } from './paths.js';
 
 let hudProcess = null;
 
@@ -9,7 +10,7 @@ export function startHUDManager(onInput, onVoice) {
     execSync('pkill -f jarvis_hud.py 2>/dev/null || true');
   } catch {}
   
-  const hudPath = fileURLToPath(new URL('../jarvis_hud.py', import.meta.url));
+  const hudPath = path.join(PROJECT_ROOT, 'jarvis_hud.py');
   
   hudProcess = spawn('python3', [hudPath], {
     env: { ...process.env, LD_PRELOAD: '/usr/lib/libgtk4-layer-shell.so' },

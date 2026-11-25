@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pipeline } from 'node:stream';
-import { fileURLToPath } from 'node:url';
 import { safeWrite, safeEnd } from './streamUtils.js';
+import { DIST_DIR, PUBLIC_DIR } from './paths.js';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -27,7 +27,7 @@ const MIME_TYPES = {
   '.ogg': 'video/ogg',
 };
 
-const defaultDistDir = fileURLToPath(new URL('../dist', import.meta.url));
+const defaultDistDir = DIST_DIR;
 
 /**
  * Serves production static files from dist/ with path traversal protection,
@@ -73,7 +73,7 @@ export async function serveStatic(req, res, url, distDir = defaultDistDir) {
 
   // Fallback to public/ directory if not found in dist/
   if (!stat || !stat.isFile()) {
-    const defaultPublicDir = fileURLToPath(new URL('../public', import.meta.url));
+    const defaultPublicDir = PUBLIC_DIR;
     const publicTargetPath = path.resolve(defaultPublicDir, relativePath);
     if (publicTargetPath.startsWith(path.resolve(defaultPublicDir))) {
       const pubStat = await fs.promises.stat(publicTargetPath).catch(() => null);

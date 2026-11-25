@@ -2,10 +2,10 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { PROJECT_ROOT } from './paths.js';
 
 const run = promisify(execFile);
-const ownRoot = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const ownRoot = PROJECT_ROOT;
 
 export function configuredProjects(raw = process.env.JARVIS_PROJECT_ROOTS) {
   let extra = [];

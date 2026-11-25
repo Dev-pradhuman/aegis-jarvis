@@ -1,14 +1,13 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import readline from 'node:readline';
 import { ensureMcpConfig, ensureIsolatedAgyProfile, DEFAULT_CLI_HOME, DEFAULT_CLI_WORKSPACE } from './mcpBridge.js';
 import { getState, updateState, activityEntry } from './store.js';
 import { createRun, addRunStep, transitionRun, completeRun, failRun } from './runEngine.js';
 import { pluginManager } from './pluginManager.js';
+import { PROJECT_ROOT } from './paths.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_PROJECT_ROOT = path.resolve(__dirname, '..');
+const DEFAULT_PROJECT_ROOT = PROJECT_ROOT;
 
 /**
  * Strips ANSI escape codes from terminal text.

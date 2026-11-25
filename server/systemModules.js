@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { toolFilterSettings } from './toolFilter.js';
+import { PROJECT_ROOT } from './paths.js';
 
-const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const root = PROJECT_ROOT;
 
 export function diagnostics(state) {
   const lastContext = state.runtime?.lastModelRoute || {};

@@ -3,7 +3,6 @@ import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { composioActionHash, composioToolRisk, executeComposioTool } from './composioAdapter.js';
 import { osPlatform } from './platform/index.js';
 import { computerCapabilities } from './platform/capabilities.js';
@@ -33,11 +32,12 @@ import { describeScreen, locateElement, readRegion } from './screenUnderstanding
 
 import { describeCamera } from './cameraUnderstanding.js';
 import { generateMorningBriefing } from './morningBriefing.js';
+import { PROJECT_ROOT } from './paths.js';
 
 
 
 const execFileAsync = promisify(execFile);
-const workspaceRoot = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const workspaceRoot = PROJECT_ROOT;
 const blockedRoots = new Set(['node_modules', 'dist', '.git', 'server/data']);
 
 export function appWindowMatches(app, window) {

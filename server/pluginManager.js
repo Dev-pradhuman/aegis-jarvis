@@ -1,11 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { registerTool, unregisterTool, getTool } from './registry.js';
+import { PLUGINS_DIR } from './paths.js';
 
 export class PluginManager {
   constructor(options = {}) {
-    const defaultPluginsDir = path.resolve(fileURLToPath(new URL('./plugins', import.meta.url)));
+    const defaultPluginsDir = PLUGINS_DIR;
     this.pluginsDir = options.pluginsDir || defaultPluginsDir;
     this.plugins = new Map();
     this.toolHandlers = new Map();

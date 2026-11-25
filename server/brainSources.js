@@ -1,12 +1,12 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { modelRegistry } from './modelRouting.js';
 import { presetFor, providerPresetRegistry } from './providerPresets.js';
 import { paidApiUsageEnabled } from './spendPolicy.js';
+import { DEFAULT_DATA_DIR } from './paths.js';
 
-const dataDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
+const dataDir = DEFAULT_DATA_DIR;
 const sourceFile = path.join(dataDir, 'brain-sources.json');
 const secretFile = path.join(dataDir, 'brain-secrets.json');
 const allowedTypes = new Set(['API', 'LOCAL', 'CLI']);

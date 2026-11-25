@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { fetchWithCredentialRotation } from './credentialPool.js';
 import { assertPaidApiAllowed } from './spendPolicy.js';
+import { DEFAULT_DATA_DIR } from './paths.js';
 
-const generatedRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'data', 'generated');
+const generatedRoot = path.join(DEFAULT_DATA_DIR, 'generated');
 const baseUrl = 'https://generativelanguage.googleapis.com/v1beta';
 
 function imageData(payload) {
