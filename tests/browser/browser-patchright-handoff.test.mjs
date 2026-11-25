@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { safeWrite, safeEnd } from '../../server/streamUtils.js';
+import { safeWrite, safeEnd } from '../../server/core/streamUtils.js';
 import { BrowserManager, BrowserError } from '../../server/browser/BrowserManager.js';
 import { routeRequest } from '../../server/core/router.js';
 import { assembleModelContext } from '../../server/brain/contextAssembler.js';

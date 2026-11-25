@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pipeline } from 'node:stream';
 import { safeWrite, safeEnd } from './streamUtils.js';
-import { DIST_DIR, PUBLIC_DIR } from './paths.js';
+import { DIST_DIR, PUBLIC_DIR } from '../paths.js';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',

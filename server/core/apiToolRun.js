@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
-import { actionFingerprint } from './safety/idempotency.js';
-import { getTool } from './core/registry.js';
-import { addRunStep, completeRun, createRun, failRun, transitionRun } from './core/runEngine.js';
-import { getState, updateState } from './core/store.js';
-import { invokeToolRequest } from './core/toolRuntime.js';
+import { actionFingerprint } from '../safety/idempotency.js';
+import { getTool } from './registry.js';
+import { addRunStep, completeRun, createRun, failRun, transitionRun } from './runEngine.js';
+import { getState, updateState } from './store.js';
+import { invokeToolRequest } from './toolRuntime.js';
 
 const activeRequests = new Map();
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DIST_DIR, PUBLIC_DIR } from '../../server/paths.js';
-import { serveStatic } from '../../server/staticServer.js';
+import { serveStatic } from '../../server/core/staticServer.js';
 import { routeRequest } from '../../server/core/router.js';
 
 test('serveStatic ignores non-GET and non-HEAD requests', async () => {

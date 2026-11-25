@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { addRunStep, completeRun, createRun, transitionRun } from '../../server/core/runEngine.js';
-import { beginRun, classifyRequest, errorRun } from '../../server/orchestrator.js';
+import { beginRun, classifyRequest, errorRun } from '../../server/core/orchestrator.js';
 
 test('orchestrator creates a structured run and plan for execution requests', async () => {
   const state = { runs: [], provider: { id: 'local', model: 'test' } };
@@ -26,7 +26,7 @@ test('run lifecycle records steps and terminal completion', () => {
 test('Run token telemetry does not double-count output tokens', async () => {
   const state = { runs: [], provider: { id: 'test', model: 'test' } };
   const run = await beginRun(state, { request: 'answer' });
-  const { finishRun } = await import('../../server/orchestrator.js');
+  const { finishRun } = await import('../../server/core/orchestrator.js');
   finishRun(run, { reply: 'ok' }, { input: 7, output: 3, total: 10 });
   assert.deepEqual(run.tokenUsage, { input: 7, output: 3, total: 10 });
 });

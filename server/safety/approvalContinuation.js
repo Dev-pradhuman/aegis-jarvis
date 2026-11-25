@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { activityEntry, getState, updateState } from '../core/store.js';
 import { transitionRun } from '../core/runEngine.js';
-import { errorRun, finishRun } from '../orchestrator.js';
+import { errorRun, finishRun } from '../core/orchestrator.js';
 import { invokeToolRequest } from '../core/toolRuntime.js';
 import { resumeWorkflowForApproval } from '../core/workflowEngine.js';
 

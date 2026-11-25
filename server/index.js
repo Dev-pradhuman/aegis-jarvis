@@ -1,8 +1,8 @@
 import http from 'node:http';
 
-import { startHUDManager, toggleHUD } from './hudManager.js';
+import { startHUDManager, toggleHUD } from './desktop/hudManager.js';
 
-import { createGoal, spawnAgent, updateAgentMemory, completeAgentTask } from './agentManager.js';
+import { createGoal, spawnAgent, updateAgentMemory, completeAgentTask } from './core/agentManager.js';
 
 
 import { getState, updateState, activityEntry } from './core/store.js';
@@ -17,8 +17,8 @@ import { paidApiUsageEnabled, pricingClass } from './safety/spendPolicy.js';
 import { executeTool } from './core/toolExecutor.js';
 import { runWorkflow, workflowSummary } from './core/workflowEngine.js';
 import { resolveApprovalRequest } from './safety/approvalContinuation.js';
-import { executeApiTool } from './apiToolRun.js';
-import { capabilityStatus } from './capabilityStatus.js';
+import { executeApiTool } from './core/apiToolRun.js';
+import { capabilityStatus } from './core/capabilityStatus.js';
 import { publicApprovalPolicy, validateApprovalRules } from './safety/approvalPolicy.js';
 import { expirePendingApprovals } from './safety/approvalExpiry.js';
 import { diagnostics, ingestDocument, integrationStatus, researchSearch } from './core/systemModules.js';
@@ -29,7 +29,7 @@ import { adapterStatus, extractDocument, mcpError, mcpResponse } from './integra
 import { embed, vectorSearch } from './memory/vectorSearch.js';
 import { searchMemory } from './memory/memorySearch.js';
 import { calendarRequest, createSession, validSession } from './integrations/liveAdapters.js';
-import { beginRun, errorRun, finishRun } from './orchestrator.js';
+import { beginRun, errorRun, finishRun } from './core/orchestrator.js';
 import { transitionRun } from './core/runEngine.js';
 import { routeRequest } from './core/router.js';
 import { publicConfig, saveConfig } from './core/config.js';
@@ -44,7 +44,7 @@ import { ensureDisplayEnvironment } from './browser/engines.js';
 ensureDisplayEnvironment();
 import { listProjectStatus } from './integrations/projectIntelligence.js';
 import { discoverMcpServers } from './integrations/mcpDiscovery.js';
-import { deviceStatus, ingestDeviceEvent, pairDevice, revokeDevice } from './deviceBridge.js';
+import { deviceStatus, ingestDeviceEvent, pairDevice, revokeDevice } from './integrations/deviceBridge.js';
 import { planGroundedResearch } from './integrations/researchWorkflow.js';
 import { requestOriginAllowed } from './safety/requestSecurity.js';
 import { executeModelToolLoop } from './brain/modelToolLoop.js';
@@ -58,8 +58,8 @@ import systemRoutes from './routes/system.js';
 import chatRoutes from './routes/chat.js';
 import deviceRoutes from './routes/device.js';
 import brainRoutes from './routes/brain.js';
-import { safeWrite, safeEnd } from './streamUtils.js';
-import { serveStatic } from './staticServer.js';
+import { safeWrite, safeEnd } from './core/streamUtils.js';
+import { serveStatic } from './core/staticServer.js';
 
 
 const port = Number(process.env.JARVIS_PORT || 8787);

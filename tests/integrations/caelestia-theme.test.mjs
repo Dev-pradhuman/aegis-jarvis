@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { getCaelestiaTheme, FALLBACK_THEME } from '../../server/themeBridge.js';
+import { getCaelestiaTheme, FALLBACK_THEME } from '../../server/desktop/themeBridge.js';
 import systemRoutes from '../../server/routes/system.js';
 
 test('Caelestia Theme Bridge - Fallback on missing or invalid file', async () => {

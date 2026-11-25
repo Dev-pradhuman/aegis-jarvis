@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { capabilityStatus } from '../../server/capabilityStatus.js';
+import { capabilityStatus } from '../../server/core/capabilityStatus.js';
 
 test('capability status never promotes configured providers or UI scaffolding to live evidence', () => {
   const sources = [{ type: 'LOCAL', enabled: true }, { type: 'API', enabled: true, credentials: [{ enabled: true }] }];

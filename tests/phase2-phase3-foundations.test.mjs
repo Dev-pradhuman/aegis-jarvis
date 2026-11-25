@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { configuredProjects, inspectProject } from '../server/integrations/projectIntelligence.js';
 import { callMcpTool, discoverMcpServers, mcpActionHash } from '../server/integrations/mcpDiscovery.js';
-import { deviceStatus, ingestDeviceEvent, pairDevice, revokeDevice } from '../server/deviceBridge.js';
+import { deviceStatus, ingestDeviceEvent, pairDevice, revokeDevice } from '../server/integrations/deviceBridge.js';
 import { planGroundedResearch } from '../server/integrations/researchWorkflow.js';
 import { executeTool } from '../server/core/toolExecutor.js';
 import { routeRequest } from '../server/core/router.js';

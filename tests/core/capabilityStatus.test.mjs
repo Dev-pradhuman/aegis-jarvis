@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { capabilityStatus } from '../../server/capabilityStatus.js';
+import { capabilityStatus } from '../../server/core/capabilityStatus.js';
 import { listTools } from '../../server/core/registry.js';
 
 test('capabilityStatus references valid tool IDs', () => {

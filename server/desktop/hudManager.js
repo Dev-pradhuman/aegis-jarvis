@@ -1,6 +1,6 @@
 import { spawn, execSync } from 'node:child_process';
 import path from 'node:path';
-import { PROJECT_ROOT } from './paths.js';
+import { PROJECT_ROOT } from '../paths.js';
 
 let hudProcess = null;
 

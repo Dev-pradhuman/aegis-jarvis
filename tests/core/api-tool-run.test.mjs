@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { executeApiTool } from '../../server/apiToolRun.js';
+import { executeApiTool } from '../../server/core/apiToolRun.js';
 import { resolveApprovalRequest } from '../../server/safety/approvalContinuation.js';
 import { invokeToolRequest } from '../../server/core/toolRuntime.js';
 

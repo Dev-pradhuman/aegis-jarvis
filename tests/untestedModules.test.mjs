@@ -19,7 +19,7 @@ test('scheduler.matchCron', async (t) => {
 });
 
 test('agentManager functions', async (t) => {
-  const { spawnAgent, updateAgentMemory, completeAgentTask, createGoal } = await import('../server/agentManager.js');
+  const { spawnAgent, updateAgentMemory, completeAgentTask, createGoal } = await import('../server/core/agentManager.js');
   const state = {};
   const goal = createGoal(state, 'Test Goal', 'Description');
   assert.strictEqual(state.goals.length, 1);
