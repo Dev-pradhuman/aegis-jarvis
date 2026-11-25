@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { diagnostics } from '../server/systemModules.js';
+import { diagnostics } from '../server/core/systemModules.js';
 import { searchMemory } from '../server/memory/memorySearch.js';
 
 test('memory search ranks matching durable records', () => {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 import {
   getVisionSettings,
   updateVisionSettings,
@@ -204,7 +204,7 @@ test('WP8: Explicit Consent Policies for Screen and Camera', () => {
 });
 
 test('WP8: Camera and Screen tool executor integration', async () => {
-  const { executeTool } = await import('../server/toolExecutor.js');
+  const { executeTool } = await import('../server/core/toolExecutor.js');
   
   // Test camera.list
   const listRes = await executeTool('camera.list', {});

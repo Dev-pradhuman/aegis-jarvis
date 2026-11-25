@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { due, tick } from '../server/scheduler.js';
+import { due, tick } from '../server/core/scheduler.js';
 
 test('scheduler identifies active interval workflows when due', () => {
   const workflow = { state: 'active', schedule: { enabled: true, intervalSeconds: 60 }, lastRun: { finishedAt: new Date(0).toISOString() } };
@@ -37,7 +37,7 @@ test('scheduler tick claims due reminders and sets ringing state', async () => {
 });
 
 test('calendar.create and gmail.send require exact approval', async () => {
-  const { executeTool } = await import('../server/toolExecutor.js');
+  const { executeTool } = await import('../server/core/toolExecutor.js');
   const state = { approvals: [], activity: [] };
   
   // calendar.create without approval throws

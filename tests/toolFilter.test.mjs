@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectRelevantTools } from '../server/toolFilter.js';
+import { selectRelevantTools } from '../server/core/toolFilter.js';
 
 function tool(id, description, module = 'misc') {
   return { id, name: id, description, module, inputSchema: { type: 'object', properties: {} }, enabled: true };

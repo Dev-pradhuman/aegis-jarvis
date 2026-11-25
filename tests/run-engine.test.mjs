@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addRunStep, completeRun, createRun, transitionRun } from '../server/runEngine.js';
+import { addRunStep, completeRun, createRun, transitionRun } from '../server/core/runEngine.js';
 import { beginRun, classifyRequest, errorRun } from '../server/orchestrator.js';
 
 test('orchestrator creates a structured run and plan for execution requests', async () => {

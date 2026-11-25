@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { invokeToolRequest } from '../server/toolRuntime.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
 import { actionFingerprint } from '../server/safety/idempotency.js';
 
 const persistFor = (state) => async (mutator) => mutator(state);

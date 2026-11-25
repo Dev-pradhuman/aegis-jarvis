@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { decodeEnvValue } from '../server/config.js';
+import { decodeEnvValue } from '../server/core/config.js';
 
 test('JSON model-pool configuration survives env serialization and reload', () => {
   const value = JSON.stringify({ 'deepseek-v4-flash': [{ id: 'api-1', credentialRef: 'MODEL_API_KEY_1' }] });

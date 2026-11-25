@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 
 test('high-confidence deterministic routes avoid model calls', () => {
   routeRequest('warmup');

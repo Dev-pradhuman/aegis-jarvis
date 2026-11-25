@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveApprovalRequest } from '../server/safety/approvalContinuation.js';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 
 test('resolveApprovalRequest handles approved and rejected outcomes', async () => {
   let state = {
@@ -89,7 +89,7 @@ test('Google Calendar natural queries route deterministically to calendar.upcomi
 });
 
 test('calendar.upcoming tool execution formats clean events from Composio', async () => {
-  const { executeTool } = await import('../server/toolExecutor.js');
+  const { executeTool } = await import('../server/core/toolExecutor.js');
   const mockFetch = async () => ({
     ok: true,
     status: 200,

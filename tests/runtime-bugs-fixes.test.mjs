@@ -7,7 +7,7 @@ import os from 'node:os';
 import { ensureDisplayEnvironment, PatchrightEngine } from '../server/browser/engines.js';
 import { assembleModelContext } from '../server/brain/contextAssembler.js';
 import { classifyForModel } from '../server/brain/modelRouting.js';
-import { routeRequest, parseWhatsAppRequest } from '../server/router.js';
+import { routeRequest, parseWhatsAppRequest } from '../server/core/router.js';
 import { resolveApp, createLinuxApps, openDesktopUrl } from '../server/platform/linux/apps.js';
 
 test('AC1: ensureDisplayEnvironment auto-detects Wayland and X11 sockets from XDG_RUNTIME_DIR and /tmp/.X11-unix', async () => {

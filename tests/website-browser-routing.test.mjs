@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { routeRequest, KNOWN_SITES, resolveKnownSiteOrDomain } from '../server/router.js';
+import { routeRequest, KNOWN_SITES, resolveKnownSiteOrDomain } from '../server/core/router.js';
 import { unattendedTools, modelCallableTools } from '../server/safety/toolPolicy.js';
-import { selectRelevantTools, toolFilterSettings } from '../server/toolFilter.js';
-import { executeTool } from '../server/toolExecutor.js';
+import { selectRelevantTools, toolFilterSettings } from '../server/core/toolFilter.js';
+import { executeTool } from '../server/core/toolExecutor.js';
 import { browserManager } from '../server/browser/index.js';
 
 test('AC1: Natural language website and browser opening routes deterministically with polite prefixes', () => {

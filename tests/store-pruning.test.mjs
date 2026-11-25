@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pruneState } from '../server/store.js';
+import { pruneState } from '../server/core/store.js';
 
 test('pruneState bounds conversation history to newest 100 messages', () => {
   const conversations = Array.from({ length: 150 }, (_, i) => ({

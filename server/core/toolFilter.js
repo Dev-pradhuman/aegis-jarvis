@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { embed } from './memory/vectorSearch.js';
+import { embed } from '../memory/vectorSearch.js';
 
 const DEFAULT_TOP_K = 12;
 const CORE_TOOLS = new Set([

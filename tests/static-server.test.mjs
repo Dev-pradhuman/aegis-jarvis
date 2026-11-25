@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { serveStatic } from '../server/staticServer.js';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 
 test('serveStatic ignores non-GET and non-HEAD requests', async () => {
   const req = { method: 'POST' };

@@ -3,13 +3,13 @@ import { activityEntry, updateState } from './store.js';
 import { getTool } from './registry.js';
 import { validateToolInput } from './toolSchema.js';
 import { executeTool } from './toolExecutor.js';
-import { actionFingerprint, findToolReplay, rememberToolResult, reserveToolAction } from './safety/idempotency.js';
-import { mcpActionHash } from './integrations/mcpDiscovery.js';
-import { messageActionHash } from './integrations/liveAdapters.js';
-import { composioActionHash, composioToolRisk } from './integrations/composioAdapter.js';
-import { osPlatform } from './platform/index.js';
-import { windowError } from './platform/linux/windows.js';
-import { approvalDecision } from './safety/approvalPolicy.js';
+import { actionFingerprint, findToolReplay, rememberToolResult, reserveToolAction } from '../safety/idempotency.js';
+import { mcpActionHash } from '../integrations/mcpDiscovery.js';
+import { messageActionHash } from '../integrations/liveAdapters.js';
+import { composioActionHash, composioToolRisk } from '../integrations/composioAdapter.js';
+import { osPlatform } from '../platform/index.js';
+import { windowError } from '../platform/linux/windows.js';
+import { approvalDecision } from '../safety/approvalPolicy.js';
 
 const inFlight = new Map();
 

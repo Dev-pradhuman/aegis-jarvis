@@ -15,7 +15,7 @@ import {
   clearSkillsCache,
   slugify,
 } from '../server/brain/skillsEngine.js';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 import { assembleModelContext } from '../server/brain/contextAssembler.js';
 
 test('SkillsEngine: slugify converts titles to canonical url-friendly slugs', () => {

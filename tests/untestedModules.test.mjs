@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { resetCaches } from './testHelper.mjs';
 
 test('scheduler.matchCron', async (t) => {
-  const { matchCron } = await import('../server/scheduler.js');
+  const { matchCron } = await import('../server/core/scheduler.js');
   // Fixed UTC time: 2026-10-06T12:30:00.000Z (Tuesday, October 6)
   const timeMs = 1791289800000;
   
@@ -129,7 +129,7 @@ test('morningBriefing', async (t) => {
 });
 
 test('toolExecutor bindings', async (t) => {
-  const { getTool } = await import('../server/registry.js');
+  const { getTool } = await import('../server/core/registry.js');
   assert.ok(getTool('routine.morning_briefing'));
   assert.ok(getTool('camera.describe'));
 });

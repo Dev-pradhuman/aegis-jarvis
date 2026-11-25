@@ -1,4 +1,4 @@
-import { addRunStep, completeRun, createRun, failRun, transitionRun } from './runEngine.js';
+import { addRunStep, completeRun, createRun, failRun, transitionRun } from './core/runEngine.js';
 
 export function classifyRequest(text) {
   if (/\b(create|add|remember)\s+(a\s+)?task\b/i.test(text)) return 'task';

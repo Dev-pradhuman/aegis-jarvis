@@ -1,4 +1,4 @@
-import { listTools } from '../registry.js';
+import { listTools } from '../core/registry.js';
 
 const unattendedAllowedIds = new Set([
   'tasks.list', 'tasks.manage', 'reminders.list', 'reminders.create', 'reminders.update', 'reminders.snooze', 'reminders.complete', 'reminders.cancel',

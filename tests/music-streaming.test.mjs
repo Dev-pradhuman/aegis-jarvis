@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { routeRequest } from '../server/router.js';
-import { getTool } from '../server/registry.js';
+import { routeRequest } from '../server/core/router.js';
+import { getTool } from '../server/core/registry.js';
 import { unattendedTools } from '../server/safety/toolPolicy.js';
 import { getMcpToolDefinitions } from '../server/integrations/mcpBridge.js';
 import { resolveFirstYouTubeVideo, playYouTubeVideo } from '../server/browser/youtube.js';

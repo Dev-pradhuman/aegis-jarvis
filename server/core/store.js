@@ -2,9 +2,9 @@ import { chmod, mkdir, readFile, rename, unlink, writeFile, readdir } from 'node
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { failRun } from './runEngine.js';
-import { DEFAULT_APPROVAL_POLICY } from './safety/approvalPolicy.js';
-import { expirePendingApprovals } from './safety/approvalExpiry.js';
-import { DATA_DIR } from './paths.js';
+import { DEFAULT_APPROVAL_POLICY } from '../safety/approvalPolicy.js';
+import { expirePendingApprovals } from '../safety/approvalExpiry.js';
+import { DATA_DIR } from '../paths.js';
 
 const root = DATA_DIR;
 const file = path.join(root, 'state.json');

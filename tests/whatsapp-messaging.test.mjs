@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { getTool, listTools } from '../server/registry.js';
+import { getTool, listTools } from '../server/core/registry.js';
 import { unattendedTools } from '../server/safety/toolPolicy.js';
-import { toolFilterSettings } from '../server/toolFilter.js';
-import { executeTool, implementedToolIds } from '../server/toolExecutor.js';
+import { toolFilterSettings } from '../server/core/toolFilter.js';
+import { executeTool, implementedToolIds } from '../server/core/toolExecutor.js';
 import { sendWhatsAppWebMessage } from '../server/browser/whatsapp.js';
 
 test('AC1: whatsapp.send tool registration, schema, policy, and filter', () => {

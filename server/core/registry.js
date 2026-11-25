@@ -1,4 +1,4 @@
-import { ensureLinuxDesktopEnv } from './platform/linux/env.js';
+import { ensureLinuxDesktopEnv } from '../platform/linux/env.js';
 
 const objectSchema = (properties = {}, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
 const outputSchema = { type: 'object', required: ['ok', 'toolId', 'data'], properties: { ok: { type: 'boolean' }, toolId: { type: 'string' } }, additionalProperties: true };

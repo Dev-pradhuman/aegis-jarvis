@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { runWorkflow, workflowSummary } from '../server/workflowEngine.js';
-import { executeTool } from '../server/toolExecutor.js';
-import { invokeToolRequest } from '../server/toolRuntime.js';
+import { runWorkflow, workflowSummary } from '../server/core/workflowEngine.js';
+import { executeTool } from '../server/core/toolExecutor.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
 
 const localInvoke = async (state, request) => ({ status: 200, body: await executeTool(request.toolId, request.input, { state }) });
 

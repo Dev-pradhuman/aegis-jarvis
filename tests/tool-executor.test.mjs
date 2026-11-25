@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { executeTool } from '../server/toolExecutor.js';
+import { executeTool } from '../server/core/toolExecutor.js';
 import { composioActionHash } from '../server/integrations/composioAdapter.js';
 
 test('tool executor reads only bounded files inside the workspace', async () => {

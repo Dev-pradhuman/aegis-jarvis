@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { researchSearch } from '../server/systemModules.js';
+import { researchSearch } from '../server/core/systemModules.js';
 
 test('research adapter reports an honest configuration state', async () => {
   const previous = process.env.SEARCH_PROVIDER_URL;

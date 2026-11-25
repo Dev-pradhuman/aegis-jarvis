@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { registerTool, unregisterTool, getTool } from '../registry.js';
+import { registerTool, unregisterTool, getTool } from '../core/registry.js';
 import { PLUGINS_DIR } from '../paths.js';
 
 export class PluginManager {

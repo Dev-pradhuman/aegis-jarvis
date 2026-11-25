@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { routeRequest, cleanConversationalPrompt } from '../server/router.js';
+import { routeRequest, cleanConversationalPrompt } from '../server/core/router.js';
 import { DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_VISION_MODEL, localOllamaPool } from '../server/brain/modelPool.js';
 import { canUseLocalStage, executeBrainWorkflow } from '../server/brain/brainWorkflow.js';
 

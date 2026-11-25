@@ -30,7 +30,7 @@ async function fetchToolsFromDaemon() {
 
   // Fallback to internal registry
   try {
-    const { listTools } = await import('../server/registry.js');
+    const { listTools } = await import('../server/core/registry.js');
     const { unattendedTools } = await import('../server/safety/toolPolicy.js');
     const tools = unattendedTools ? unattendedTools() : listTools();
     return tools.map((t) => ({
@@ -69,8 +69,8 @@ async function executeToolViaDaemon(toolName, args = {}) {
   } catch (httpErr) {
     // If daemon is not responding, fallback to direct in-process invocation
     try {
-      const { invokeToolRequest } = await import('../server/toolRuntime.js');
-      const { getState } = await import('../server/store.js');
+      const { invokeToolRequest } = await import('../server/core/toolRuntime.js');
+      const { getState } = await import('../server/core/store.js');
       const state = await getState();
       const direct = await invokeToolRequest(state, { toolId: normalized, input: args });
       if (direct.status === 200 && direct.body?.ok !== false) {

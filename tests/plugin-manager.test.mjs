@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pluginManager, PluginManager } from '../server/integrations/pluginManager.js';
-import { executeTool } from '../server/toolExecutor.js';
-import { getTool } from '../server/registry.js';
+import { executeTool } from '../server/core/toolExecutor.js';
+import { getTool } from '../server/core/registry.js';
 import { clearTelemetry, getTelemetryEvents, getMetrics } from '../server/plugins/jarvis-telemetry/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

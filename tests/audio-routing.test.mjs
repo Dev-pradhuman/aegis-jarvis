@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 
 test('simple audio commands route deterministically without a model', () => {
   assert.deepEqual(routeRequest('volume 50'), { route: 'TOOL_CALL', capability: 'audio.set_volume', args: { volume: 50 }, confidence: 0.99 });

@@ -1,4 +1,4 @@
-import { transitionRun } from '../runEngine.js';
+import { transitionRun } from '../core/runEngine.js';
 
 export function expirePendingApprovals(state, now = Date.now()) {
   const expired = [];

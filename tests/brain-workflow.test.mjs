@@ -3,7 +3,7 @@ import test from 'node:test';
 import { classifyExecutionTier } from '../server/safety/executionTier.js';
 import { executeBrainWorkflow } from '../server/brain/brainWorkflow.js';
 import { openWebAiSession, runWebAi } from '../server/brain/webAiProvider.js';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 import { paidApiUsageEnabled, pricingClass, zeroSpendEligible } from '../server/safety/spendPolicy.js';
 import { executeModelPool } from '../server/brain/modelPool.js';
 

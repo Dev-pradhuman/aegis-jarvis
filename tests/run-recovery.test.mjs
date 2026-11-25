@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createRun, transitionRun } from '../server/runEngine.js';
-import { recoverInterruptedRuns } from '../server/store.js';
+import { createRun, transitionRun } from '../server/core/runEngine.js';
+import { recoverInterruptedRuns } from '../server/core/store.js';
 
 test('restart marks abandoned work failed while preserving approval handoff', () => {
   const running = transitionRun(createRun({ request: 'Slow model request' }), 'running');

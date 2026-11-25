@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { claimDueReminders, reminderAction } from '../server/reminders.js';
-import { routeRequest } from '../server/router.js';
-import { invokeToolRequest } from '../server/toolRuntime.js';
+import { claimDueReminders, reminderAction } from '../server/core/reminders.js';
+import { routeRequest } from '../server/core/router.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
 
 test('natural reminder commands choose the deterministic canonical tool', () => {
   const relative = routeRequest('Remind me in 2 minutes to test the reminder');

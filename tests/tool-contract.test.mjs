@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { listTools } from '../server/registry.js';
-import { executeTool, implementedToolIds } from '../server/toolExecutor.js';
+import { listTools } from '../server/core/registry.js';
+import { executeTool, implementedToolIds } from '../server/core/toolExecutor.js';
 import { requestOriginAllowed } from '../server/safety/requestSecurity.js';
 import { actionFingerprint } from '../server/safety/idempotency.js';
 

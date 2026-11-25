@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { getTool } from '../registry.js';
+import { getTool } from '../core/registry.js';
 
 export const DEFAULT_APPROVAL_POLICY = { mode: 'SAFE', fullActivatedAt: null, rules: [] };
 const effects = new Set(['always_allow', 'always_ask', 'deny', 'allow_once', 'allow_run']);

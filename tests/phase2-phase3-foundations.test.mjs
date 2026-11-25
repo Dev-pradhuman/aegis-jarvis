@@ -8,10 +8,10 @@ import { configuredProjects, inspectProject } from '../server/integrations/proje
 import { callMcpTool, discoverMcpServers, mcpActionHash } from '../server/integrations/mcpDiscovery.js';
 import { deviceStatus, ingestDeviceEvent, pairDevice, revokeDevice } from '../server/deviceBridge.js';
 import { planGroundedResearch } from '../server/integrations/researchWorkflow.js';
-import { executeTool } from '../server/toolExecutor.js';
-import { routeRequest } from '../server/router.js';
+import { executeTool } from '../server/core/toolExecutor.js';
+import { routeRequest } from '../server/core/router.js';
 import { messageActionHash, messageWithAttribution } from '../server/integrations/liveAdapters.js';
-import { decodeEnvValue } from '../server/config.js';
+import { decodeEnvValue } from '../server/core/config.js';
 
 test('project status reads real Git changes and ignores duplicate configured roots', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'jarvis-project-'));

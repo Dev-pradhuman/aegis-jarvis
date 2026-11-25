@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assembleModelContext, wrapUntrustedContent } from '../server/brain/contextAssembler.js';
-import { executeTool } from '../server/toolExecutor.js';
+import { executeTool } from '../server/core/toolExecutor.js';
 
 test('WP5: Untrusted-content handling and prompt injection defense', async (t) => {
   await t.test('wrapUntrustedContent wraps perception text in explicit data boundary tags', () => {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { executeApiTool } from '../server/apiToolRun.js';
 import { resolveApprovalRequest } from '../server/safety/approvalContinuation.js';
-import { invokeToolRequest } from '../server/toolRuntime.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
 
 function fixture() {
   const state = { runs: [], approvals: [], activity: [], toolExecutions: [] };

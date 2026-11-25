@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { executeModelPool } from '../server/brain/modelPool.js';
 import { CloudPerceptionProvider, perceive } from '../server/perception/perceptionProvider.js';
-import { reminderAction } from '../server/reminders.js';
-import { getTool } from '../server/registry.js';
-import { validateToolInput } from '../server/toolSchema.js';
+import { reminderAction } from '../server/core/reminders.js';
+import { getTool } from '../server/core/registry.js';
+import { validateToolInput } from '../server/core/toolSchema.js';
 import { unattendedTools, modelCallableTools } from '../server/safety/toolPolicy.js';
 import { assembleModelContext } from '../server/brain/contextAssembler.js';
 import { VoicePipeline } from '../server/voice/voicePipeline.js';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 
 test('AC1: Screen Vision attachment encoding supports base64 images without REQUEST_ERROR', async () => {
   const sampleBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';

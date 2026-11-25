@@ -8,7 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const testDataDir = path.join(__dirname, '../server/data');
 
 test('Store Migration', async (t) => {
-  const { getState, updateState, resetStateCache } = await import('../server/store.js');
+  const { getState, updateState, resetStateCache } = await import('../server/core/store.js');
 
   await t.test('migrates old model aliases and creates a backup', async () => {
     const oldState = {

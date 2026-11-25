@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { executeModelToolLoop } from '../server/brain/modelToolLoop.js';
-import { listTools } from '../server/registry.js';
+import { listTools } from '../server/core/registry.js';
 import { modelCallableTools } from '../server/safety/toolPolicy.js';
-import { selectRelevantTools, toolFilterSettings } from '../server/toolFilter.js';
-import { routeRequest } from '../server/router.js';
+import { selectRelevantTools, toolFilterSettings } from '../server/core/toolFilter.js';
+import { routeRequest } from '../server/core/router.js';
 import { classifyForModel } from '../server/brain/modelRouting.js';
 import { BrowserManager } from '../server/browser/BrowserManager.js';
 import { PatchrightEngine } from '../server/browser/engines.js';

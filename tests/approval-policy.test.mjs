@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { approvalDecision, validateApprovalRules } from '../server/safety/approvalPolicy.js';
-import { invokeToolRequest } from '../server/toolRuntime.js';
-import { getTool } from '../server/registry.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
+import { getTool } from '../server/core/registry.js';
 
 function fixture(policy = { mode: 'SAFE', rules: [] }) {
   const state = { approvalPolicy: policy, approvals: [], activity: [], toolExecutions: [] };

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { resolveApprovalRequest } from '../server/safety/approvalContinuation.js';
-import { invokeToolRequest } from '../server/toolRuntime.js';
-import { runWorkflow, resumeWorkflowForApproval } from '../server/workflowEngine.js';
-import { addRunStep, createRun, transitionRun } from '../server/runEngine.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
+import { runWorkflow, resumeWorkflowForApproval } from '../server/core/workflowEngine.js';
+import { addRunStep, createRun, transitionRun } from '../server/core/runEngine.js';
 
 function fixture() {
   const state = { approvals: [], activity: [], toolExecutions: [], runs: [], workflows: [], tasks: [] };

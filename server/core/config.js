@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_DATA_DIR, PROJECT_ROOT } from './paths.js';
+import { DEFAULT_DATA_DIR, PROJECT_ROOT } from '../paths.js';
 
 const projectRoot = PROJECT_ROOT;
 const legacyEnvFile = path.join(projectRoot, '.env.local');

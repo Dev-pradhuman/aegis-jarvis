@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { expirePendingApprovals } from '../server/safety/approvalExpiry.js';
-import { addRunStep, createRun, transitionRun } from '../server/runEngine.js';
+import { addRunStep, createRun, transitionRun } from '../server/core/runEngine.js';
 
 test('expired approval clears its waiting Run and workflow without executing', () => {
   const run = createRun({ type: 'workflow' });

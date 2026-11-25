@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { executeModelPool, failureClass, normalizeModality } from '../server/brain/modelPool.js';
 import { selectLogicalModel } from '../server/brain/modelRouting.js';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 
 const originalPools = process.env.MODEL_PROVIDER_POOLS;
 const providers = (model, count, prefix = model) => Array.from({ length: count }, (_, index) => ({ id: `${prefix}-${index + 1}`, provider: 'test', baseUrl: `https://${prefix}-${index + 1}.test/v1`, modelId: model, credentialRef: `TEST_KEY_${index + 1}` }));

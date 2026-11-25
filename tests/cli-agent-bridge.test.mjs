@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { stripAnsi, formatTextForSpeech, CliAgentBridge } from '../server/brain/cliAgentBridge.js';
 import { ensureMcpConfig, ensureIsolatedAgyProfile, getMcpToolDefinitions, DEFAULT_CLI_HOME, DEFAULT_CLI_WORKSPACE } from '../server/integrations/mcpBridge.js';
-import { routeRequest } from '../server/router.js';
+import { routeRequest } from '../server/core/router.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
@@ -138,7 +138,7 @@ test('AC2: CliAgentBridge lifecycle, session retention, and status', () => {
 });
 
 test('AC3: Execution mode toggle supports "cli" mode', async () => {
-  const { getState, updateState } = await import('../server/store.js');
+  const { getState, updateState } = await import('../server/core/store.js');
 
   await updateState((draft) => {
     draft.modelRouting ??= {};

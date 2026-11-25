@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { writeJsonAtomically } from '../server/store.js';
+import { writeJsonAtomically } from '../server/core/store.js';
 
 test('state writes replace atomically and restrict local file access', async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'jarvis-state-test-'));

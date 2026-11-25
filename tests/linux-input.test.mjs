@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { createLinuxInput, parseKeypress } from '../server/platform/linux/input.js';
-import { getTool } from '../server/registry.js';
-import { invokeToolRequest } from '../server/toolRuntime.js';
-import { routeRequest } from '../server/router.js';
+import { getTool } from '../server/core/registry.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
+import { routeRequest } from '../server/core/router.js';
 
 test('desktop key parser accepts bounded combinations and rejects modifier-only input', () => {
   assert.deepEqual(parseKeypress('Ctrl + Alt + J'), [0xffe3, 0xffe9, 106]);

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createLinuxWindows, resolveWindow, ensureHyprlandEnv } from '../server/platform/linux/windows.js';
-import { appWindowMatches, executeTool } from '../server/toolExecutor.js';
-import { invokeToolRequest } from '../server/toolRuntime.js';
-import { routeRequest } from '../server/router.js';
-import { getTool } from '../server/registry.js';
+import { appWindowMatches, executeTool } from '../server/core/toolExecutor.js';
+import { invokeToolRequest } from '../server/core/toolRuntime.js';
+import { routeRequest } from '../server/core/router.js';
+import { getTool } from '../server/core/registry.js';
 
 const a = { windowId: 'a', appId: 'firefox', processId: 100, title: 'Disposable Firefox', focused: true, minimized: false, maximized: false };
 const b = { windowId: 'b', appId: 'terminal', processId: 200, title: 'Disposable Terminal', focused: false, minimized: false, maximized: false };

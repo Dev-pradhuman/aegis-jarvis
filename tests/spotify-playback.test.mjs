@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { getTool, listTools } from '../server/registry.js';
+import { getTool, listTools } from '../server/core/registry.js';
 import { unattendedTools } from '../server/safety/toolPolicy.js';
-import { toolFilterSettings } from '../server/toolFilter.js';
-import { routeRequest } from '../server/router.js';
-import { executeTool, implementedToolIds } from '../server/toolExecutor.js';
+import { toolFilterSettings } from '../server/core/toolFilter.js';
+import { routeRequest } from '../server/core/router.js';
+import { executeTool, implementedToolIds } from '../server/core/toolExecutor.js';
 import { isSpotifyInstalled, resolveSpotifyTrack, playSpotifyTrack, fetchOEmbedTitle } from '../server/integrations/spotify.js';
 
 test('AC1 & AC4: spotify.play tool registration, schema, policy, and filter', () => {
