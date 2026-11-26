@@ -1,13 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { toolFilterSettings } from './toolFilter.js';
+import { DEFAULT_MAX_CHARS, DEFAULT_RECENT_TURNS } from '../brain/contextAssembler.js';
 import { PROJECT_ROOT } from '../paths.js';
 
 const root = PROJECT_ROOT;
 
 export function diagnostics(state) {
   const lastContext = state.runtime?.lastModelRoute || {};
-  return { service: 'ok', persistence: 'ok', provider: state.provider?.configured ? 'configured' : 'not configured', integrations: integrationStatus(state).filter((item) => item.status === 'configured').length, latency: state.runtime?.latency || {}, context: { ...toolFilterSettings(), maxChars: Number(process.env.CONTEXT_MAX_CHARS || 6000), recentTurns: Number(process.env.CONTEXT_RECENT_TURNS || 2), lastEstimatedTokens: Number(lastContext.estimatedContextTokens || 0), lastSelectedTools: lastContext.selectedToolIds || [] }, checkedAt: new Date().toISOString() };
+  return { service: 'ok', persistence: 'ok', provider: state.provider?.configured ? 'configured' : 'not configured', integrations: integrationStatus(state).filter((item) => item.status === 'configured').length, latency: state.runtime?.latency || {}, context: { ...toolFilterSettings(), maxChars: Number(process.env.CONTEXT_MAX_CHARS || DEFAULT_MAX_CHARS), recentTurns: Number(process.env.CONTEXT_RECENT_TURNS || DEFAULT_RECENT_TURNS), lastEstimatedTokens: Number(lastContext.estimatedContextTokens || 0), lastSelectedTools: lastContext.selectedToolIds || [] }, checkedAt: new Date().toISOString() };
 }
 
 export function integrationStatus(state) {

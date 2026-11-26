@@ -5,7 +5,7 @@ import { getState, updateState, activityEntry } from '../core/store.js';
 import { getTool, listCapabilities, listTools } from '../core/registry.js';
 import { validateToolInput } from '../core/toolSchema.js';
 import { publicPools, DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_VISION_MODEL } from '../brain/modelPool.js';
-import { assembleModelContext } from '../brain/contextAssembler.js';
+import { assembleModelContext, prepareMemoryForContext } from '../brain/contextAssembler.js';
 import { modelRegistry, selectLogicalModel } from '../brain/modelRouting.js';
 import { executeBrainWorkflow } from '../brain/brainWorkflow.js';
 import { openWebAiSession, webAiStatus } from '../brain/webAiProvider.js';
@@ -687,7 +687,9 @@ export default async function chatRoutes(req, res, url, state, ctx) {
           const modelStarted = performance.now();
           modelRoute = selectLogicalModel(text, state.modelRouting || {}, { hasMedia: Boolean(input.attachments?.length) });
           const toolResults = run.toolCalls.filter((call) => call.status === 'completed').map((call) => ({ id: call.id, tool: call.tool, resultId: call.resultId }));
-          const assembledContext = assembleModelContext({ query: text, toolResults, conversations: state.conversations || [], memories: state.memories || [], includeTools: modelRoute.requiresTools });
+          const sessionId = input.conversationId || 'default';
+          const memoryContext = await prepareMemoryForContext({ query: text, sessionId, state });
+          const assembledContext = assembleModelContext({ ...memoryContext, query: text, toolResults, conversations: state.conversations || [], includeTools: modelRoute.requiresTools });
           if (input.source === 'voice') {
             assembledContext.context.push({ role: 'system', content: 'Reply concisely for speech. Do not output markdown, code blocks, or URLs.' });
           }

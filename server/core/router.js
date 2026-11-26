@@ -414,7 +414,6 @@ export function routeRequest(text) {
   if (/\b(provider|model|router)\b.*\b(using|active|current)\b/i.test(value)) return { route: 'TOOL_CALL', capability: 'runtime.telemetry', args: {}, confidence: 0.98 };
   if (/^(what('?s| is) in|read)\s+(the\s+)?readme/i.test(value)) return { route: 'TOOL_CALL', capability: 'files.read', args: { path: 'README.md' }, confidence: 0.99 };
   if (/\b(health|diagnostics|system status)\b/i.test(value)) return { route: 'TOOL_CALL', capability: 'diagnostics', args: {}, confidence: 0.98 };
-  if (/\b(remember|decision|architecture)\b/i.test(value)) return { route: 'TOOL_CALL', capability: 'memory.search', args: { q: value }, confidence: 0.9 };
   const activeWinVision = value.match(/^(?:jarvis[, ]+)?(?:summarize|describe|look at|what(?:'s| is) (?:on|in)|explain|inspect)\s+(?:the\s+)?(?:current\s+|active\s+)window(?:(?:\s+and\s+|\s*,\s*|\s+)(.+?))?[.!?]?$/i);
   if (activeWinVision) {
     const subPrompt = activeWinVision[1] ? activeWinVision[1].trim() : value;

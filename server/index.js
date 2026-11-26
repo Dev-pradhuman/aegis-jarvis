@@ -9,7 +9,8 @@ import { getState, updateState, activityEntry } from './core/store.js';
 import { getTool, listCapabilities, listTools } from './core/registry.js';
 import { validateToolInput } from './core/toolSchema.js';
 import { publicPools } from './brain/modelPool.js';
-import { assembleModelContext } from './brain/contextAssembler.js';
+import { assembleModelContext, prepareMemoryForContext } from './brain/contextAssembler.js';
+import { closeMemoryStores } from './memory/memoryStore.js';
 import { modelRegistry, selectLogicalModel } from './brain/modelRouting.js';
 import { executeBrainWorkflow } from './brain/brainWorkflow.js';
 import { openWebAiSession, webAiStatus } from './brain/webAiProvider.js';
@@ -312,6 +313,7 @@ server.listen(port, '127.0.0.1', () => {
 
 async function shutdownBrowser() {
   server.close();
+  closeMemoryStores();
   await browserManager.close().catch((error) => console.warn(`[browser] shutdown: ${error.message}`));
   process.exit(0);
 }
@@ -381,7 +383,8 @@ process.on('jarvis_resume_chat', async (runId) => {
       const output = call.output || call.result || step?.result?.data || step?.result || execution?.result?.data || execution?.result || null;
       return { id: call.id, tool: call.tool, resultId: call.resultId, output };
     });
-    const assembledContext = assembleModelContext({ query: text, toolResults, conversations: state.conversations || [], memories: state.memories || [], includeTools: modelRoute.requiresTools });
+    const memoryContext = await prepareMemoryForContext({ query: text, sessionId: run.conversationId || 'default', state });
+    const assembledContext = assembleModelContext({ ...memoryContext, query: text, toolResults, conversations: state.conversations || [], includeTools: modelRoute.requiresTools });
     try {
       const brain = await executeBrainWorkflow({ route: modelRoute, request: text, context: assembledContext.context, continuationState: { runId: run.id, plan: run.plan, currentStep: run.currentStep, completedToolCalls: toolResults }, state, attachments: [], allowFallback: state.modelRouting?.manualFallbackAllowed !== false, execute: (options) => modelRoute.requiresTools && options.continuationState?.delegationStage === 0 ? executeModelToolLoop(options) : executeModelPool(options) });
       providerResult = brain.result;
