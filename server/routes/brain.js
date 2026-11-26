@@ -22,8 +22,9 @@ import { tick } from '../core/scheduler.js';
 import { claimDueReminders, deliverDesktopReminder } from '../core/reminders.js';
 import crypto from 'node:crypto';
 import { adapterStatus, extractDocument, mcpError, mcpResponse } from '../integrations/extendedAdapters.js';
-import { embed, vectorSearch } from '../memory/vectorSearch.js';
-import { searchMemory } from '../memory/memorySearch.js';
+import { embedDocument, getEmbedderStatus } from '../memory/embedder.js';
+import { formatFact, getMemoryStore } from '../memory/memoryStore.js';
+import { retrieveFacts } from '../memory/retrieval.js';
 import { calendarRequest, createSession, validSession } from '../integrations/liveAdapters.js';
 import { beginRun, errorRun, finishRun } from '../core/orchestrator.js';
 import { transitionRun } from '../core/runEngine.js';
@@ -183,13 +184,143 @@ export default async function brainRoutes(req, res, url, state, ctx) {
         const result = await invokeToolRequest(state, { toolId: 'composio.execute', input: toolInput, approvalId, idempotencyKey, runId });
         return json(res, result.status, result.status === 200 ? { successful: result.body.ok, toolSlug: toolInput.toolSlug, data: result.body.data, logId: result.body.meta?.logId || null, riskLevel: composioToolRisk(toolInput.toolSlug), replayed: result.body.replayed || false } : result.body);
       }
-    if (req.method === 'GET' && url.pathname === '/api/memory') return json(res, 200, { memories: state.memories || [] });
-    if (req.method === 'GET' && url.pathname === '/api/memory/search') return json(res, 200, { memories: searchMemory(state.memories || [], url.searchParams.get('q') || '') });
+    if (url.pathname === '/api/memory/profile' || url.pathname.startsWith('/api/memory/profile/')) {
+        const store = getMemoryStore();
+        const keyFromPath = url.pathname.startsWith('/api/memory/profile/')
+          ? decodeURIComponent(url.pathname.slice('/api/memory/profile/'.length)).trim()
+          : '';
+        if (req.method === 'GET' && !keyFromPath) {
+          return json(res, 200, { profile: store.getProfile() });
+        }
+        if (req.method === 'PUT' && !keyFromPath) {
+          const input = await body(req);
+          try {
+            if (input.entries && typeof input.entries === 'object' && !Array.isArray(input.entries)) {
+              const keys = Object.keys(input.entries);
+              if (!keys.length) return json(res, 400, { error: 'entries must not be empty' });
+              for (const key of keys) store.setProfile(key, input.entries[key]);
+            } else {
+              store.setProfile(input.key, input.value);
+            }
+          } catch (error) {
+            return json(res, 400, { error: error.message });
+          }
+          return json(res, 200, { profile: store.getProfile() });
+        }
+        if (req.method === 'DELETE') {
+          let input = {};
+          try { input = await body(req); } catch {}
+          const key = keyFromPath || String(url.searchParams.get('key') || input.key || '').trim();
+          if (!key) return json(res, 400, { error: 'key is required' });
+          const deleted = store.deleteProfile(key);
+          if (!deleted) return json(res, 404, { error: 'Profile entry not found' });
+          return json(res, 200, { deleted: true, key, profile: store.getProfile() });
+        }
+      }
+    if (req.method === 'GET' && url.pathname === '/api/memory') {
+        const store = getMemoryStore();
+        store.importLegacyMemories(state.memories || []);
+        const category = url.searchParams.get('category') || null;
+        const limit = Number(url.searchParams.get('limit') || 200);
+        const facts = store.listFacts({ category, limit });
+        return json(res, 200, { memories: facts.map(formatFact), profile: store.getProfile() });
+      }
+    if (req.method === 'GET' && (url.pathname === '/api/memory/search' || url.pathname === '/api/memory/vector-search')) {
+        const store = getMemoryStore();
+        store.importLegacyMemories(state.memories || []);
+        const query = url.searchParams.get('q') || '';
+        const limit = Number(url.searchParams.get('limit') || 20);
+        const results = await retrieveFacts({ store, query, limit });
+        return json(res, 200, {
+          memories: results.map((entry) => ({
+            ...formatFact(entry.fact),
+            score: entry.score,
+            vecScore: entry.vecScore,
+            ftsScore: entry.ftsScore,
+          })),
+          embedder: getEmbedderStatus(),
+        });
+      }
     if (req.method === 'POST' && url.pathname === '/api/memory') {
-        const input = await body(req); const memory = { id: `memory-${Date.now()}`, text: String(input.text || '').trim(), kind: input.kind || 'project', embedding: embed(String(input.text || '')), createdAt: new Date().toISOString() };
-        if (!memory.text) return json(res, 400, { error: 'text is required' });
-        await updateState((draft) => { draft.memories ??= []; draft.memories.unshift(memory); recordActivity(draft, activityEntry('memory.created', memory.text, { memoryId: memory.id })); return draft; });
-        return json(res, 201, { memory });
+        const store = getMemoryStore();
+        const input = await body(req);
+        const text = String(input.text ?? input.content ?? '').trim();
+        if (!text) return json(res, 400, { error: 'text or content is required' });
+        const category = String(input.category || input.kind || 'project').trim() || 'project';
+        const embedding = await embedDocument(text);
+        const fact = store.insertFact({
+          category,
+          content: text,
+          embedding,
+          importance: input.importance ?? 0.5,
+          sourceTurnId: input.sourceTurnId || null,
+        });
+        const formatted = formatFact(fact);
+        await updateState((draft) => {
+          recordActivity(draft, activityEntry('memory.created', formatted.text, { memoryId: formatted.id }));
+          return draft;
+        });
+        return json(res, 201, { memory: formatted });
+      }
+    if (req.method === 'POST' && url.pathname === '/api/memory/index') {
+        const store = getMemoryStore();
+        store.importLegacyMemories(state.memories || []);
+        const input = await body(req);
+        if (input.id) {
+          const existing = store.getFact(input.id);
+          if (!existing) return json(res, 404, { error: 'Memory not found' });
+          const embedding = await embedDocument(existing.content);
+          const updated = embedding ? store.updateFact(existing.id, { embedding }) : existing;
+          return json(res, 200, { memory: formatFact(updated), embedded: Boolean(embedding), embedder: getEmbedderStatus() });
+        }
+        const limit = Math.max(1, Math.min(500, Number(input.limit || 100)));
+        const missing = store.listFactsMissingEmbeddings(limit);
+        let indexed = 0;
+        for (const fact of missing) {
+          const embedding = await embedDocument(fact.content);
+          if (!embedding) break;
+          store.updateFact(fact.id, { embedding });
+          indexed += 1;
+        }
+        const remaining = store.listFactsMissingEmbeddings(1000).length;
+        return json(res, 200, { indexed, pending: remaining, embedder: getEmbedderStatus() });
+      }
+    const memoryItemMatch = url.pathname.match(/^\/api\/memory\/([^/]+)$/);
+    if (memoryItemMatch) {
+        const id = decodeURIComponent(memoryItemMatch[1]);
+        if (!['search', 'vector-search', 'index', 'profile'].includes(id)) {
+          const store = getMemoryStore();
+          if (req.method === 'PATCH') {
+            const input = await body(req);
+            const existing = store.getFact(id);
+            if (!existing) return json(res, 404, { error: 'Memory not found' });
+            const patch = {};
+            if (input.text !== undefined || input.content !== undefined) {
+              const nextContent = String(input.text ?? input.content ?? '').trim();
+              if (!nextContent) return json(res, 400, { error: 'text or content cannot be empty' });
+              patch.content = nextContent;
+              if (nextContent !== existing.content) {
+                patch.embedding = await embedDocument(nextContent);
+              }
+            }
+            if (input.category !== undefined || input.kind !== undefined) {
+              patch.category = String(input.category || input.kind || 'general').trim() || 'general';
+            }
+            if (input.importance !== undefined) {
+              const imp = Number(input.importance);
+              if (!Number.isFinite(imp) || imp < 0 || imp > 1) return json(res, 400, { error: 'importance must be between 0 and 1' });
+              patch.importance = imp;
+            }
+            if (!Object.keys(patch).length) return json(res, 400, { error: 'No valid fields to update' });
+            const updated = store.updateFact(id, patch);
+            return json(res, 200, { memory: formatFact(updated) });
+          }
+          if (req.method === 'DELETE') {
+            const deleted = store.deleteFact(id);
+            if (!deleted) return json(res, 404, { error: 'Memory not found' });
+            return json(res, 200, { deleted: true, id });
+          }
+        }
       }
     if (req.method === 'GET' && url.pathname === '/api/documents') return json(res, 200, { documents: (state.documents || []).map(({ content, ...metadata }) => ({ ...metadata, characters: content.length })) });
     if (req.method === 'POST' && url.pathname === '/api/documents') {
@@ -198,12 +329,6 @@ export default async function brainRoutes(req, res, url, state, ctx) {
         await updateState((draft) => { draft.documents ??= []; draft.documents.unshift(document); recordActivity(draft, activityEntry('document.ingested', document.name, { documentId: document.id })); return draft; });
         return json(res, 201, { document: { ...document, content: undefined } });
       }
-    if (req.method === 'POST' && url.pathname === '/api/memory/index') {
-        const input = await body(req); let indexed;
-        await updateState((draft) => { const memory = (draft.memories || []).find((item) => item.id === input.id); if (memory) { memory.embedding = embed(memory.text); indexed = memory; } return draft; });
-        return indexed ? json(res, 200, { memory: indexed }) : json(res, 404, { error: 'Memory not found' });
-      }
-    if (req.method === 'GET' && url.pathname === '/api/memory/vector-search') return json(res, 200, { memories: vectorSearch(state.memories || [], url.searchParams.get('q') || '') });
     if (req.method === 'POST' && url.pathname === '/api/research/search') {
         const input = await body(req); const query = String(input.query || '').trim();
         if (!query) return json(res, 400, { error: 'query is required' });

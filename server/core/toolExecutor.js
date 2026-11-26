@@ -25,6 +25,8 @@ import { validateToolInput, validateToolOutput } from './toolSchema.js';
 import { actionFingerprint } from '../safety/idempotency.js';
 import { diagnostics, researchSearch } from './systemModules.js';
 import { searchMemory } from '../memory/memorySearch.js';
+import { formatFact, getMemoryStore } from '../memory/memoryStore.js';
+import { retrieveFacts } from '../memory/retrieval.js';
 import { generateMedia } from '../integrations/mediaGeneration.js';
 import { reminderAction } from './reminders.js';
 import { resolveKnownSiteOrDomain } from './router.js';
@@ -161,7 +163,19 @@ async function runTool(toolId, input = {}, context = {}) {
     tasks.unshift(task);
     return { ok: true, toolId, data: { task } };
   }
-  if (toolId === 'memory.search') return { ok: true, toolId, data: { results: searchMemory(context.state?.memories || [], input.query) } };
+  if (toolId === 'memory.search') {
+    if (process.env.JARVIS_TEST === '1' && !process.env.JARVIS_DATA_DIR && context.state?.memories) {
+      return { ok: true, toolId, data: { results: searchMemory(context.state.memories, input.query) } };
+    }
+    try {
+      const store = getMemoryStore();
+      if (context.state?.memories?.length) store.importLegacyMemories(context.state.memories);
+      const results = await retrieveFacts({ store, query: input.query, limit: 10, touchAccessed: true });
+      return { ok: true, toolId, data: { results: results.map((entry) => ({ ...formatFact(entry.fact), score: entry.score })) } };
+    } catch {
+      return { ok: true, toolId, data: { results: searchMemory(context.state?.memories || [], input.query) } };
+    }
+  }
   if (toolId === 'runtime.telemetry') return { ok: true, toolId, data: { telemetry: context.state?.telemetry || {}, runtime: context.state?.runtime || {} } };
   if (toolId === 'diagnostics') return { ok: true, toolId, data: diagnostics(context.state || {}) };
   if (toolId === 'gmail.latest') {
