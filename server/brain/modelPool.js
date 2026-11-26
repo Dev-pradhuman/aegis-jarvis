@@ -24,6 +24,42 @@ const defaultPoolMap = () => Object.fromEntries(Object.entries(DEFAULT_POOL_MODE
 
 export const DEFAULT_OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'maternion/spark-x2.5-heretic:4b';
 export const DEFAULT_OLLAMA_VISION_MODEL = process.env.OLLAMA_VISION_MODEL || 'moondream:latest';
+const OLLAMA_NON_CHAT_RE = /embed|rerank|bge|minilm|whisper|transcrib|speech|tts|guard|classifier/i;
+const OLLAMA_VISION_ONLY_RE = /^(?:moondream|llava|bakllava|minicpm-v)(?:[:/]|$)/i;
+
+export function isOllamaChatModel(item = {}) {
+  const name = String(item?.name || item?.model || item?.id || '').trim();
+  if (!name || OLLAMA_NON_CHAT_RE.test(name)) return false;
+  if (Array.isArray(item.capabilities) && item.capabilities.length > 0 && !item.capabilities.includes('completion')) {
+    return false;
+  }
+  return true;
+}
+
+export async function discoverInstalledOllamaChatModels({ baseUrl = 'http://127.0.0.1:11434', fetchImpl = fetch, timeoutMs = 1500 } = {}) {
+  if (process.env.JARVIS_TEST === '1' && fetchImpl === fetch) return [];
+  const origin = new URL(baseUrl).origin;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetchImpl(`${origin}/api/tags`, { signal: controller.signal, headers: { accept: 'application/json' } });
+    if (!res?.ok) return [];
+    const payload = await res.json().catch(() => ({}));
+    const models = Array.isArray(payload?.models) ? payload.models : [];
+    return models
+      .filter(isOllamaChatModel)
+      .map((item) => {
+        const id = String(item.name || item.model || item.id).trim();
+        const supportsTools = !Array.isArray(item.capabilities) || item.capabilities.includes('tools');
+        return { id, supportsTools, visionOnly: OLLAMA_VISION_ONLY_RE.test(id) };
+      })
+      .sort((a, b) => Number(a.visionOnly) - Number(b.visionOnly) || Number(b.supportsTools) - Number(a.supportsTools) || a.id.localeCompare(b.id));
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export const localOllamaPool = () => ({
   'agent_brain': [{ id: 'ollama-local', type: 'LOCAL', provider: 'ollama', presetId: 'ollama', baseUrl: 'http://127.0.0.1:11434', modelId: DEFAULT_OLLAMA_MODEL, logicalModel: 'agent_brain', capabilities: ['text', 'tools', 'reasoning', 'code'], modalities: ['text'], priority: 0 }],
@@ -430,7 +466,7 @@ export async function executeModelPool({ logicalModel, request, context = [], co
       else if (provider.type !== 'LOCAL' && !paidApiUsageEnabled()) spendBlocked = true;
     }
 
-    for (const provider of available) {
+    const tryCandidate = async (provider) => {
       inFlight.set(provider.id, (inFlight.get(provider.id) || 0) + 1);
       let retry = 0;
       try {
@@ -448,10 +484,10 @@ export async function executeModelPool({ logicalModel, request, context = [], co
             telemetry.providerAttempts.push({ providerId: provider.id, modelId: provider.modelId, attempt, startedAt, latencyMs: Math.round(performance.now() - started), success: true, statusCode: response.status || 200 });
             telemetry.finalModel = model;
             telemetry.apiRotationCount = new Set(telemetry.providerAttempts.map((item) => item.providerId)).size - 1;
-            return { reply: typeof reply === 'string' ? reply : '', toolCalls, tokens: Number(payload.usage?.total_tokens || 0), inputTokens: Number(payload.usage?.prompt_tokens || 0), outputTokens: Number(payload.usage?.completion_tokens || 0), cost: Number(payload.usage?.cost || 0), provider: provider.id, model: provider.modelId, logicalModel: model, routingTelemetry: telemetry };
+            return { result: { reply: typeof reply === 'string' ? reply : '', toolCalls, tokens: Number(payload.usage?.total_tokens || 0), inputTokens: Number(payload.usage?.prompt_tokens || 0), outputTokens: Number(payload.usage?.completion_tokens || 0), cost: Number(payload.usage?.cost || 0), provider: provider.id, model: provider.modelId, logicalModel: model, routingTelemetry: telemetry }, kind: null };
           }
 
-          const rawMessage = response.ok ? 'Provider returned a successful response without model output' : payload.error?.message || payload.message || '';
+          const rawMessage = response.ok ? 'Provider returned a successful response without model output' : (typeof payload.error === 'string' ? payload.error : payload.error?.message) || payload.message || '';
           const kind = response.ok ? 'INVALID_RESPONSE' : failureClass(response.status, rawMessage);
           const message = safeReason(rawMessage, provider, catalog);
           telemetry.providerAttempts.push({ providerId: provider.id, modelId: provider.modelId, attempt, startedAt, latencyMs: Math.round(performance.now() - started), success: false, statusCode: response.status, failureClass: kind, failureReason: message.slice(0, 300) });
@@ -464,7 +500,7 @@ export async function executeModelPool({ logicalModel, request, context = [], co
           if (retryable.has(kind) && retry++ === 0 && provider.type !== 'CLI') continue;
           if (kind === 'MODEL_UNAVAILABLE' && provider.sourceId) {
             health[`brain-model-${provider.sourceId}-${provider.modelId}`] = { status: kind, lastFailureAt: new Date(now()).toISOString(), retryAfter: new Date(now() + cooldownMs(response, kind)).toISOString() };
-            break;
+            return { result: null, kind };
           }
           health[provider.id] = {
             status: kind,
@@ -473,10 +509,59 @@ export async function executeModelPool({ logicalModel, request, context = [], co
             consecutiveFailures: Number(health[provider.id]?.consecutiveFailures || 0) + 1,
             failureReason: message.slice(0, 300),
           };
-          break;
+          return { result: null, kind };
         }
       } finally {
         inFlight.set(provider.id, Math.max(0, (inFlight.get(provider.id) || 1) - 1));
+      }
+    };
+
+    const triedOllamaModels = new Set();
+    const ollamaBasesToProbe = new Set();
+    for (const provider of available) {
+      if (provider.presetId === 'ollama' && provider.baseUrl) {
+        try { triedOllamaModels.add(`${new URL(provider.baseUrl).origin}::${provider.modelId}`); } catch {}
+      }
+      const outcome = await tryCandidate(provider);
+      if (outcome.result) return outcome.result;
+      if (provider.presetId === 'ollama' && outcome.kind === 'MODEL_UNAVAILABLE' && provider.baseUrl) {
+        try { ollamaBasesToProbe.add(new URL(provider.baseUrl).origin); } catch {}
+      }
+    }
+
+    const canDiscoverOllama = modality === 'text'
+      && sourceTier !== 'api'
+      && !(routing.modelMode === 'manual' && routing.lockedSourceId)
+      && requiredCapability !== 'computer_use'
+      && process.env.DISABLE_LOCAL_MODELS !== 'true'
+      && !(state.modelRouting?.disableLocalModels);
+    if (canDiscoverOllama) {
+      if (!ollamaBasesToProbe.size && !available.some((p) => p.presetId === 'ollama')) {
+        ollamaBasesToProbe.add(new URL(process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').origin);
+      }
+      for (const baseOrigin of ollamaBasesToProbe) {
+        const installed = await discoverInstalledOllamaChatModels({ baseUrl: baseOrigin, fetchImpl });
+        for (const candidate of installed) {
+          if (toolSpecs.length && !candidate.supportsTools) continue;
+          const key = `${baseOrigin}::${candidate.id}`;
+          if (triedOllamaModels.has(key)) continue;
+          triedOllamaModels.add(key);
+          const discoveredProvider = {
+            id: `ollama-discovered-${candidate.id}`,
+            type: 'LOCAL',
+            provider: 'ollama',
+            presetId: 'ollama',
+            baseUrl: baseOrigin,
+            modelId: candidate.id,
+            logicalModel: model,
+            capabilities: candidate.supportsTools ? ['text', 'tools', 'reasoning', 'code'] : ['text', 'reasoning', 'code'],
+            modalities: ['text'],
+            priority: 950_000,
+          };
+          if (!eligible(discoveredProvider, health, now())) continue;
+          const outcome = await tryCandidate(discoveredProvider);
+          if (outcome.result) return outcome.result;
+        }
       }
     }
 

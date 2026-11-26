@@ -1,4 +1,17 @@
-import { executeModelPool } from './modelPool.js';
+import { configuredPools, executeModelPool } from './modelPool.js';
+import { modelRegistry } from './modelRouting.js';
+import { brainCatalog } from './brainSources.js';
+
+function effectiveCapability(logicalModel) {
+  if (logicalModel === 'laguna-s-2.1') return 'tools';
+  if (logicalModel !== 'minimax-m3') return 'text';
+  const pools = configuredPools(brainCatalog);
+  const registry = modelRegistry();
+  const candidates = [...(pools['minimax-m3'] || []), ...(pools['fallback'] || [])];
+  const hasComputerUse = candidates.some((provider) => provider.capabilities?.includes('computer_use'))
+    || registry['fallback']?.capabilities?.includes('computer_use');
+  return hasComputerUse ? 'computer_use' : 'tools';
+}
 
 const assignments = {
   'agent_brain': 'Act as the primary JARVIS agent brain. Understand the request, use grounded context, and respond concisely.',
@@ -31,7 +44,7 @@ export async function executeModelDelegation({ route, request, context = [], con
         sourceTier,
         attachments: index === 0 ? attachments : [],
         requiredModality: index === 0 && attachments.length ? attachments[0].type || 'text' : 'text',
-        requiredCapability: logicalModel === 'minimax-m3' ? 'computer_use' : logicalModel === 'laguna-s-2.1' ? 'tools' : 'text',
+        requiredCapability: effectiveCapability(logicalModel),
       });
       executedToolCalls.push(...(latest.executedToolCalls || []));
       stages.push({ logicalModel, finalModel: latest.logicalModel, provider: latest.provider, reply: latest.reply, tokens: latest.tokens || 0, inputTokens: latest.inputTokens || 0, outputTokens: latest.outputTokens || 0, cost: latest.cost || 0, routingTelemetry: latest.routingTelemetry });

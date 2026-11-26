@@ -4,9 +4,9 @@ import path from 'node:path';
 import { modelRegistry } from './modelRouting.js';
 import { presetFor, providerPresetRegistry } from './providerPresets.js';
 import { paidApiUsageEnabled } from '../safety/spendPolicy.js';
-import { assertSafeDataWrite, DEFAULT_DATA_DIR } from '../paths.js';
+import { assertSafeDataWrite, DATA_DIR } from '../paths.js';
 
-const dataDir = DEFAULT_DATA_DIR;
+const dataDir = DATA_DIR;
 const sourceFile = path.join(dataDir, 'brain-sources.json');
 const secretFile = path.join(dataDir, 'brain-secrets.json');
 const allowedTypes = new Set(['API', 'LOCAL', 'CLI']);

@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { publicConfig, saveConfig } from './core/config.js';
 
 import { startHUDManager, toggleHUD } from './desktop/hudManager.js';
 
@@ -34,7 +35,6 @@ import { calendarRequest, createSession, validSession } from './integrations/liv
 import { beginRun, errorRun, finishRun } from './core/orchestrator.js';
 import { transitionRun } from './core/runEngine.js';
 import { routeRequest } from './core/router.js';
-import { publicConfig, saveConfig } from './core/config.js';
 import { synthesizeSpeech, transcribeAudio, ttsStatus } from './voice/tts.js';
 import { downloadVideoJob, generateMedia, readGeneratedMedia, refreshVideoJob } from './integrations/mediaGeneration.js';
 import { composioStatus, composioToolRisk, createComposioConnectLink, listComposioAccounts, listComposioTools, validateComposioProjectKey } from './integrations/composioAdapter.js';

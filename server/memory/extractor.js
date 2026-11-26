@@ -97,7 +97,7 @@ export function parseSummaryJson(raw) {
   return { summary: parsed.summary.trim().slice(0, 1200) };
 }
 
-async function defaultFastExecute({ prompt, state = {} }) {
+export async function defaultFastExecute({ prompt, kind = 'facts', state = {}, poolExecute = executeModelPool, fetchImpl = fetch } = {}) {
   const isLocal = state?.modelRouting?.executionMode === 'local';
   const safeState = state
     ? {
@@ -109,22 +109,49 @@ async function defaultFastExecute({ prompt, state = {} }) {
       }
     : {};
 
-  const result = await executeModelPool({
-    logicalModel: isLocal ? 'deepseek-v4-flash' : 'nemotron-3.5-lightning',
-    request: prompt,
-    context: [
-      {
-        role: 'system',
-        content: 'You are a strict JSON memory extraction engine. Output ONLY valid JSON matching the requested schema, with no markdown fences or extra commentary.',
-      },
-    ],
-    state: safeState,
-    allowFallback: true,
-    sourceTier: isLocal ? 'local' : 'all',
-    timeoutMs: 12_000,
-  });
+  const context = [
+    {
+      role: 'system',
+      content: 'You are a strict JSON memory extraction engine. Output ONLY a single valid JSON object matching the requested schema, with no markdown fences or extra commentary.',
+    },
+  ];
+  const validator = kind === 'summary' ? parseSummaryJson : parseExtractionJson;
+  const attempts = isLocal
+    ? [
+        { logicalModel: 'deepseek-v4-flash', sourceTier: 'local' },
+        { logicalModel: 'agent_brain', sourceTier: 'local' },
+      ]
+    : [
+        { logicalModel: 'nemotron-3.5-lightning', sourceTier: 'all' },
+        { logicalModel: 'agent_brain', sourceTier: 'local' },
+        { logicalModel: 'agent_brain', sourceTier: 'api' },
+      ];
 
-  return result?.reply || '';
+  let lastError = null;
+  let lastMalformedReply = '';
+  for (const target of attempts) {
+    try {
+      const result = await poolExecute({
+        logicalModel: target.logicalModel,
+        request: prompt,
+        context,
+        state: safeState,
+        allowFallback: true,
+        sourceTier: target.sourceTier,
+        timeoutMs: 12_000,
+        fetchImpl,
+      });
+      if (result?.reply) {
+        if (validator(result.reply)) return result.reply;
+        lastMalformedReply = result.reply;
+      }
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  if (lastMalformedReply) return lastMalformedReply;
+  throw lastError || Object.assign(new Error('No working zero-cost or local chat model available for extraction'), { code: 'NO_ZERO_COST_MODEL_AVAILABLE' });
 }
 
 function buildExtractionPrompt({ userText, assistantReply, existingFacts }) {
@@ -140,8 +167,9 @@ function buildExtractionPrompt({ userText, assistantReply, existingFacts }) {
     '- Use action "UPDATE" with the matching existing id when new information refines, corrects, or supersedes an existing fact.',
     '- Use action "NOOP" when nothing durable should be stored or the fact is already accurately captured.',
     '',
-    'Return ONLY strict JSON with exact keys:',
-    '{"operations":[{"action":"ADD|UPDATE|NOOP","id":"existing-id-or-null","category":"preference|project|system|fact|person","content":"concise fact","importance":0.1-1.0}],"profileUpdates":[{"key":"short_key","value":"short value"}]}',
+    'Always return a single valid JSON object (never a bare array or bare word) matching this exact structure:',
+    '{"operations":[{"action":"ADD","id":null,"category":"preference","content":"<concise durable fact>","importance":0.8}],"profileUpdates":[]}',
+    'Only include entries in "profileUpdates" (as {"key":"<snake_case_key>","value":"<concise_value>"}) when a concrete user profile attribute is stated; otherwise use [].',
     '',
     `Existing Similar Facts (top ${existingFacts.length}):`,
     existingLines,
@@ -296,7 +324,7 @@ export async function extractAndStoreTurn(options = {}) {
       }
     }
   } catch (error) {
-    console.warn('[memory:extractor] Fact extraction skipped:', error?.message || error);
+    console.warn(`[memory:extractor] Fact extraction unavailable: ${error?.code || 'EXTRACTION_FAILED'} - ${error?.message || error}`);
   }
 
   const lastSummarizedTurn = existingSummary?.turnCount || 0;

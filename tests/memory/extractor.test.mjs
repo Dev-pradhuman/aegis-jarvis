@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  defaultFastExecute,
   extractAndStoreTurn,
   parseExtractionJson,
   parseSummaryJson,
@@ -153,6 +154,49 @@ test('extractor refreshes rolling session_summaries every 6 turns', async () => 
     assert.equal(saved.turnCount, 6);
     assert.match(saved.summary, /SQLite memory store/);
   } finally {
+    closeMemoryStores();
+  }
+});
+
+test('defaultFastExecute falls back to agent_brain/local when fast-tier models are unavailable and extractor logs concise warning on total failure', async () => {
+  const attempted = [];
+  const reply = await defaultFastExecute({
+    prompt: 'Extract facts',
+    kind: 'facts',
+    state: { modelRouting: { executionMode: 'cloud' } },
+    poolExecute: async ({ logicalModel, sourceTier }) => {
+      attempted.push(`${logicalModel}:${sourceTier}`);
+      if (logicalModel === 'nemotron-3.5-lightning') {
+        return { reply: 'NOOP' };
+      }
+      if (sourceTier === 'local') {
+        throw Object.assign(new Error('No local model'), { code: 'MODEL_CAPACITY_EXHAUSTED' });
+      }
+      return { reply: '{"operations":[{"action":"NOOP"}]}' };
+    },
+  });
+
+  assert.deepEqual(attempted, ['nemotron-3.5-lightning:all', 'agent_brain:local', 'agent_brain:api']);
+  assert.equal(reply, '{"operations":[{"action":"NOOP"}]}');
+
+  const warnings = [];
+  const origWarn = console.warn;
+  console.warn = (...args) => warnings.push(args.join(' '));
+  const store = getMemoryStore({ dbPath: ':memory:' });
+  try {
+    await extractAndStoreTurn({
+      store,
+      sessionId: 'ses-warn',
+      userText: 'Remember I like green tea.',
+      assistantReply: 'Got it.',
+      forceInTest: true,
+      execute: async () => {
+        throw Object.assign(new Error('All models offline'), { code: 'NO_ZERO_COST_MODEL_AVAILABLE' });
+      },
+    });
+    assert.ok(warnings.some((w) => w.includes('Fact extraction unavailable') && w.includes('NO_ZERO_COST_MODEL_AVAILABLE')));
+  } finally {
+    console.warn = origWarn;
     closeMemoryStores();
   }
 });

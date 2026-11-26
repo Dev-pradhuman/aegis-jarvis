@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { routeRequest, cleanConversationalPrompt } from '../../server/core/router.js';
-import { DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_VISION_MODEL, localOllamaPool } from '../../server/brain/modelPool.js';
+import { DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_VISION_MODEL, discoverInstalledOllamaChatModels, executeModelPool, localOllamaPool } from '../../server/brain/modelPool.js';
+import { classifyForModel } from '../../server/brain/modelRouting.js';
+import { executeModelDelegation } from '../../server/brain/modelDelegation.js';
 import { canUseLocalStage, executeBrainWorkflow } from '../../server/brain/brainWorkflow.js';
 
 test('AC1: Dual Ollama model constants and local pool definitions', () => {
@@ -249,4 +251,101 @@ test('AC4: Model identity queries route cleanly and return clean human text', ()
     assert.equal(res.route, 'TOOL_CALL', `Failed route for: ${q}`);
     assert.equal(res.capability, 'models.list', `Failed capability for: ${q}`);
   }
+});
+
+test('AC5: discoverInstalledOllamaChatModels filters out embedding models and falls back cleanly on 404', async () => {
+  const mockTagsFetch = async (url, init) => {
+    if (url.endsWith('/api/tags')) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          models: [
+            { name: 'nomic-embed-text:latest', capabilities: ['embedding'] },
+            { name: 'moondream:latest', capabilities: ['completion', 'vision'] },
+            { name: 'qwen2.5:3b', capabilities: ['completion', 'tools'] },
+          ],
+        }),
+      };
+    }
+    const body = JSON.parse(init.body);
+    if (body.model === 'maternion/spark-x2.5-heretic:4b') {
+      return {
+        ok: false,
+        status: 404,
+        headers: new Headers(),
+        json: async () => ({ error: 'model "maternion/spark-x2.5-heretic:4b" not found' }),
+      };
+    }
+    if (body.model === 'qwen2.5:3b') {
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        json: async () => ({ message: { content: '{"answer":"Concise reply from qwen2.5:3b"}' }, eval_count: 5 }),
+      };
+    }
+    throw new Error(`Unexpected model called: ${body.model}`);
+  };
+
+  const discovered = await discoverInstalledOllamaChatModels({ fetchImpl: mockTagsFetch });
+  assert.deepEqual(discovered.map((m) => m.id), ['qwen2.5:3b', 'moondream:latest']);
+
+  const catalog = {
+    list: () => [],
+    credentialSecret: () => '',
+    poolEntries: () => [{
+      id: 'brain-ollama-local',
+      sourceId: 'ollama-local',
+      type: 'LOCAL',
+      provider: 'ollama',
+      presetId: 'ollama',
+      baseUrl: 'http://127.0.0.1:11434',
+      modelId: 'maternion/spark-x2.5-heretic:4b',
+      logicalModels: ['agent_brain'],
+      logicalModel: 'agent_brain',
+      capabilities: ['text', 'tools'],
+      modalities: ['text'],
+      priority: 1,
+    }],
+  };
+
+  const state = { modelRouting: { executionMode: 'local', providerHealth: {} } };
+  const result = await executeModelPool({
+    logicalModel: 'agent_brain',
+    request: 'Hello',
+    state,
+    catalog,
+    sourceTier: 'local',
+    allowFallback: false,
+    fetchImpl: mockTagsFetch,
+  });
+
+  assert.equal(result.model, 'qwen2.5:3b');
+  assert.equal(result.reply, 'Concise reply from qwen2.5:3b');
+});
+
+test('AC6: hyphenated embed-text phrasing stays general chat and minimax-m3 degrades capability cleanly when no computer_use source exists', async () => {
+  const c = classifyForModel('Remember that my favorite local embedding model is nomic-embed-text and I prefer concise replies.');
+  assert.equal(c.primaryModel, 'agent_brain');
+  assert.equal(c.taskType, 'general');
+
+  const seenCapabilities = [];
+  const delegated = await executeModelDelegation({
+    route: { primaryModel: 'minimax-m3', supportModels: [] },
+    request: 'Open something',
+    state: {},
+    execute: async (opts) => {
+      seenCapabilities.push(opts.requiredCapability);
+      return {
+        reply: 'ok',
+        provider: 'test',
+        model: 'qwen2.5:3b',
+        logicalModel: 'fallback',
+        routingTelemetry: { providerAttempts: [] },
+      };
+    },
+  });
+  assert.equal(delegated.reply, 'ok');
+  assert.notEqual(seenCapabilities[0], 'computer_use');
 });
