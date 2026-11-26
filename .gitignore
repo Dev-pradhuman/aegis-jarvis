@@ -66,3 +66,4 @@ agent/
 .claude/.proven-config-version
 .claude/settings.json.bak-*
 .claude/settings.local.json
+.obsidian/
