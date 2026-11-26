@@ -10,6 +10,7 @@ import { getTool, listCapabilities, listTools } from './core/registry.js';
 import { validateToolInput } from './core/toolSchema.js';
 import { publicPools } from './brain/modelPool.js';
 import { assembleModelContext, prepareMemoryForContext } from './brain/contextAssembler.js';
+import { schedulePostTurnExtraction } from './memory/extractor.js';
 import { closeMemoryStores } from './memory/memoryStore.js';
 import { modelRegistry, selectLogicalModel } from './brain/modelRouting.js';
 import { executeBrainWorkflow } from './brain/brainWorkflow.js';
@@ -424,6 +425,16 @@ process.on('jarvis_resume_chat', async (runId) => {
     if (!modelFailure) {
       if (run.plan.intent === 'direct' && run.steps[0]?.status === 'queued') { run.steps[0].status = 'completed'; run.steps[0].startedAt = run.startedAt; run.steps[0].completedAt = new Date().toISOString(); }
       finishRun(run, { reply }, providerResult ? { input: providerResult.inputTokens, output: providerResult.outputTokens, total: providerResult.tokens } : { total: 0 });
+      if (reply) {
+        schedulePostTurnExtraction({
+          userText: text,
+          assistantReply: reply,
+          sessionId: run.conversationId || 'default',
+          turnId: run.id,
+          conversations: state.conversations || [],
+          state,
+        });
+      }
     }
     await updateState((draft) => { const stored = draft.runs?.find((item) => item.id === run.id); if (stored) Object.assign(stored, run); return draft; });
   } catch (error) {

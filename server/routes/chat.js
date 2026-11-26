@@ -6,6 +6,7 @@ import { getTool, listCapabilities, listTools } from '../core/registry.js';
 import { validateToolInput } from '../core/toolSchema.js';
 import { publicPools, DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_VISION_MODEL } from '../brain/modelPool.js';
 import { assembleModelContext, prepareMemoryForContext } from '../brain/contextAssembler.js';
+import { schedulePostTurnExtraction } from '../memory/extractor.js';
 import { modelRegistry, selectLogicalModel } from '../brain/modelRouting.js';
 import { executeBrainWorkflow } from '../brain/brainWorkflow.js';
 import { openWebAiSession, webAiStatus } from '../brain/webAiProvider.js';
@@ -778,9 +779,31 @@ export default async function chatRoutes(req, res, url, state, ctx) {
             safeWrite(res, `data: ${JSON.stringify({ type: 'done', ...payload })}\n\n`);
             safeEnd(res);
           }
+          if (!modelFailure && !createdTask && reply) {
+            schedulePostTurnExtraction({
+              userText: text,
+              assistantReply: reply,
+              sessionId: input.conversationId || 'default',
+              turnId: run.id,
+              conversations: state.conversations || [],
+              state,
+            });
+          }
           return true;
         }
-        return json(res, modelFailure ? (modelFailure.code === 'REQUEST_ERROR' ? 400 : modelFailure.code === 'HUMAN_ACTION_REQUIRED' ? 409 : 503) : 200, payload);
+        const status = modelFailure ? (modelFailure.code === 'REQUEST_ERROR' ? 400 : modelFailure.code === 'HUMAN_ACTION_REQUIRED' ? 409 : 503) : 200;
+        json(res, status, payload);
+        if (!modelFailure && !createdTask && reply) {
+          schedulePostTurnExtraction({
+            userText: text,
+            assistantReply: reply,
+            sessionId: input.conversationId || 'default',
+            turnId: run.id,
+            conversations: state.conversations || [],
+            state,
+          });
+        }
+        return true;
       }
 
   return false;
